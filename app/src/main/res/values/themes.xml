@@ -8,6 +8,12 @@
         <item name="android:colorBackground">@color/kum</item>
         <item name="colorSurface">@color/kum</item>
         <item name="colorSurfaceContainer">@color/kum</item>
+        <!-- Pencere ve alt sayfalar: Material varsayılanı (lila) yerine tema zemini -->
+        <item name="colorSurfaceContainerLowest">@color/yuzey</item>
+        <item name="colorSurfaceContainerLow">@color/kum</item>
+        <item name="colorSurfaceContainerHigh">@color/kum</item>
+        <item name="colorSurfaceContainerHighest">@color/yuzey</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="colorOnSurface">@color/murekkep</item>
         <item name="colorOnSurfaceVariant">@color/soluk</item>
         <item name="colorOutline">@color/cizgi</item>
