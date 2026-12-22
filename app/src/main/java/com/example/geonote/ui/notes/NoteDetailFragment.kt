@@ -260,7 +260,7 @@ class NoteDetailFragment : Fragment(R.layout.fragment_note_detail) {
                 updateLocationText()
             } else {
                 // Yeni not: cihazın anlık konumunu al
-                binding.txtNoteLocation.text = "Konum alınıyor..."
+                binding.txtNoteLocation.text = "Konum alınıyor…"
                 checkLocationPermissionAndFetch()
             }
         }
@@ -312,7 +312,7 @@ class NoteDetailFragment : Fragment(R.layout.fragment_note_detail) {
      */
     private fun fetchCurrentLocation() {
         if (_binding == null || !hasLocationPermission()) return
-        binding.txtNoteLocation.text = "Konum alınıyor..."
+        binding.txtNoteLocation.text = "Konum alınıyor…"
         fetchingLocation = true
 
         // Cihaz konumu (GPS) zaten açıksa ek ayar penceresi gösterme, doğrudan konumu al
@@ -532,7 +532,7 @@ class NoteDetailFragment : Fragment(R.layout.fragment_note_detail) {
     // Üst satır: yakındaki yer adı (kalın). Alt satır: koordinat (küçük, soluk).
     private fun renderLocation(lookup: PlaceLookup) {
         val b = _binding ?: return
-        // Konum henüz yoksa ("Konum alınıyor..." gibi) mevcut yazıya dokunma
+        // Konum henüz yoksa ("Konum alınıyor…" gibi) mevcut yazıya dokunma
         if (currentLatitude == 0.0 && currentLongitude == 0.0) return
         val coords = String.format(Locale.US, "%.5f, %.5f", currentLatitude, currentLongitude)
         val title = when (lookup) {
@@ -642,7 +642,7 @@ class NoteDetailFragment : Fragment(R.layout.fragment_note_detail) {
         val description = binding.noteDescription.text.toString().trim()
 
         if (title.isEmpty() && description.isEmpty()) {
-            Toast.makeText(requireContext(), "Lütfen bir başlık veya açıklama gir", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Lütfen bir başlık veya açıklama gir.", Toast.LENGTH_SHORT).show()
             return
         }
         // Konum bilgisiyle birlikte kaydediyoruz
@@ -691,7 +691,7 @@ class NoteDetailFragment : Fragment(R.layout.fragment_note_detail) {
             .setPositiveButton("Evet") { _, _ ->
                 viewModel.deleteCurrentNote {
                     if (_binding == null) return@deleteCurrentNote
-                    Toast.makeText(requireContext(), "Anı silindi", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Anı silindi.", Toast.LENGTH_SHORT).show()
                     findNavController().popBackStack()
                 }
             }

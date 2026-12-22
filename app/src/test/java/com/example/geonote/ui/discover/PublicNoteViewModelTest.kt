@@ -347,7 +347,7 @@ class PublicNoteViewModelTest {
         val job = launch { viewModel.message.collect { msgs.add(it) } }
         viewModel.report("Spam")
         assertEquals(listOf("Spam"), discover.reportedReasons)
-        assertEquals(listOf("Şikayetin alındı, teşekkürler."), msgs)
+        assertEquals(listOf("Şikâyetin alındı, teşekkürler."), msgs)
         job.cancel()
     }
 
@@ -358,7 +358,7 @@ class PublicNoteViewModelTest {
         val msgs = mutableListOf<String>()
         val job = launch { viewModel.message.collect { msgs.add(it) } }
         viewModel.report("Spam")
-        assertEquals(listOf("Şikayet gönderilemedi, tekrar dene."), msgs)
+        assertEquals(listOf("Şikâyet gönderilemedi, tekrar dene."), msgs)
         job.cancel()
     }
 

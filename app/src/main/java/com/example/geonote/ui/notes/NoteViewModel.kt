@@ -258,7 +258,7 @@ class NoteViewModel @Inject constructor(
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                noteStateGone.value = NoteState.Error(e.localizedMessage ?: "Bilinmeyen bir hata oluştu")
+                noteStateGone.value = NoteState.Error(e.localizedMessage ?: "Bilinmeyen bir hata oluştu.")
             }
         }
     }
@@ -273,7 +273,7 @@ class NoteViewModel @Inject constructor(
                 showSavedPhoto(note)
                 _noteDetailState.value = NoteDetailState.Success(note)
             } else {
-                _noteDetailState.value = NoteDetailState.Error("Anı bulunamadı")
+                _noteDetailState.value = NoteDetailState.Error("Anı bulunamadı.")
             }
         }
     }

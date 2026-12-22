@@ -92,7 +92,7 @@ class ProfileFragment : Fragment() {
         binding.btnBlockUser.setOnClickListener { onBlockClicked() }
         binding.btnReportUser.setOnClickListener {
             val name = (viewModel.state.value as? ProfileState.Loaded)?.profile?.displayName ?: return@setOnClickListener
-            requireContext().showReportDialog("$name neden şikayet ediliyor?", ReportReasons.USER) { viewModel.reportUser(it) }
+            requireContext().showReportDialog("$name neden şikâyet ediliyor?", ReportReasons.USER) { viewModel.reportUser(it) }
         }
         binding.btnModeration.setOnClickListener {
             val nav = findNavController()
@@ -241,7 +241,7 @@ class ProfileFragment : Fragment() {
         val date = SimpleDateFormat("MMMM yyyy", Locale("tr")).format(Date(profile.createdAt))
         binding.txtProfileJoined.text = "Katılma: $date" + when {
             !state.isMe -> ""
-            profile.nameStatus == "pending" -> "\nKullanıcı adın onay bekliyor"
+            profile.nameStatus == "pending" -> "\nGörünen adın onay bekliyor"
             profile.nameStatus == "rejected" -> "\nPaylaşımların onaya tabi"
             else -> ""
         }

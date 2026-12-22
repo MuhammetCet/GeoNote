@@ -2,13 +2,13 @@ package com.example.geonote.data.repository
 
 // FirebaseAuthException.errorCode değerini kullanıcıya gösterilecek Türkçe mesaja çevirir.
 fun authErrorMessage(errorCode: String?): String = when (errorCode) {
-    "ERROR_INVALID_EMAIL" -> "Geçerli bir e-posta adresi girin."
+    "ERROR_INVALID_EMAIL" -> "Geçerli bir e-posta adresi gir."
     "ERROR_EMAIL_ALREADY_IN_USE" -> "Bu e-posta ile zaten bir hesap var."
     "ERROR_WEAK_PASSWORD" -> "Şifre en az 6 karakter olmalı."
     "ERROR_INVALID_CREDENTIAL", "ERROR_WRONG_PASSWORD", "ERROR_USER_NOT_FOUND" ->
         "E-posta veya şifre hatalı."
-    "ERROR_TOO_MANY_REQUESTS" -> "Çok fazla deneme yapıldı, biraz sonra tekrar deneyin."
-    else -> "Bir hata oluştu, internet bağlantınızı kontrol edin."
+    "ERROR_TOO_MANY_REQUESTS" -> "Çok fazla deneme yapıldı, biraz sonra tekrar dene."
+    else -> "Bir hata oluştu, internet bağlantını kontrol et."
 }
 
 // Hesap silme hatası: yanlış şifre / bağlantı yok / diğerleri ayrı mesaj alır

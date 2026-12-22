@@ -332,7 +332,7 @@ class DiscoverFragment : Fragment(R.layout.fragment_discover), OnMapReadyCallbac
         if (list.isEmpty()) {
             if (noResults) {
                 val row = ItemPlaceSuggestionBinding.inflate(layoutInflater, card, false)
-                row.txtSuggestionName.text = "Sonuç bulunamadı"
+                row.txtSuggestionName.text = "Sonuç bulunamadı."
                 row.txtSuggestionName.setTextColor(requireContext().getColor(R.color.soluk))
                 row.root.isClickable = false
                 row.root.background = null

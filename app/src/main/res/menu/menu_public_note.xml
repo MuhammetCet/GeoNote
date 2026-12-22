@@ -13,10 +13,10 @@
         app:showAsAction="never" />
     <item
         android:id="@+id/action_report"
-        android:title="Anıyı şikayet et"
+        android:title="Anıyı şikâyet et"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_report_user"
-        android:title="Kişiyi şikayet et"
+        android:title="Kişiyi şikâyet et"
         app:showAsAction="never" />
 </menu>

@@ -204,7 +204,7 @@ class MapFragment : Fragment(R.layout.fragment_map), OnMapReadyCallback {
                 val marker = map.addMarker(
                     MarkerOptions()
                         .position(position)
-                        .title(note.title.ifBlank { "(Başlıksız not)" })
+                        .title(note.title.ifBlank { "(Başlıksız anı)" })
                         .snippet(note.description)
                         .icon(BitmapDescriptorFactory.defaultMarker(MARKER_HUE))
                 )

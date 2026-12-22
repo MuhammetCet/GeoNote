@@ -248,7 +248,7 @@ service cloud.firestore {
       }
     }
 
-    // Şikayet belge kimliği "<noteId>_<uid>": aynı kullanıcı aynı anıyı bir kez bildirebilir
+    // Şikâyet belge kimliği "<noteId>_<uid>": aynı kullanıcı aynı anıyı bir kez bildirebilir
     // (ikinci yazma güncelleme olur; yalnızca create izinli olduğu için reddedilir)
     match /reports/{reportId} {
       allow read, delete: if isAdmin();

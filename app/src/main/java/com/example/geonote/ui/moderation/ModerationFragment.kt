@@ -91,9 +91,9 @@ private class ModerationAdapter(
         CoverImages.bindThumb(b.imgThumb, note?.thumb.orEmpty())
         b.txtKind.text = when (item) {
             is ModerationItem.PendingNote -> "Onay bekleyen anı"
-            is ModerationItem.PendingName -> "Onay bekleyen kullanıcı adı"
-            is ModerationItem.ReportedNote -> "Şikayet edilen anı · ${summary(item.reasons)}"
-            is ModerationItem.ReportedUser -> "Şikayet edilen kişi · ${summary(item.reasons)}"
+            is ModerationItem.PendingName -> "Onay bekleyen görünen ad"
+            is ModerationItem.ReportedNote -> "Şikâyet edilen anı · ${summary(item.reasons)}"
+            is ModerationItem.ReportedUser -> "Şikâyet edilen kişi · ${summary(item.reasons)}"
         }
         b.txtTitle.text = when (item) {
             is ModerationItem.PendingName -> item.name

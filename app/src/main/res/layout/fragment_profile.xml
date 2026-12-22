@@ -436,7 +436,7 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginHorizontal="16dp"
-            android:text="Kişiyi şikayet et"
+            android:text="Kişiyi şikâyet et"
             android:textAllCaps="false"
             android:textColor="@color/kirmizi_koyu"
             android:visibility="gone" />

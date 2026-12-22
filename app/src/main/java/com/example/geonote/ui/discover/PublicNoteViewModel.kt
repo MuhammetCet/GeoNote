@@ -235,7 +235,7 @@ class PublicNoteViewModel @Inject constructor(
                 val result = send(current.note)
                 when {
                     result.exceptionOrNull() is DiscoverError.AlreadyReported -> _message.tryEmit(alreadyMessage)
-                    result.isSuccess -> _message.tryEmit("Şikayetin alındı, teşekkürler.")
+                    result.isSuccess -> _message.tryEmit("Şikâyetin alındı, teşekkürler.")
                     result.isQueued() -> _message.tryEmit(QUEUED_MESSAGE)
                     else -> _message.tryEmit(REPORT_ERROR)
                 }
@@ -255,7 +255,7 @@ class PublicNoteViewModel @Inject constructor(
         const val GENERIC_ERROR = "İşlem tamamlanamadı, tekrar dene."
         const val ALREADY_REPORTED = "Bu anıyı zaten bildirdin."
         const val USER_ALREADY_REPORTED = "Bu kişiyi zaten bildirdin."
-        const val REPORT_ERROR = "Şikayet gönderilemedi, tekrar dene."
+        const val REPORT_ERROR = "Şikâyet gönderilemedi, tekrar dene."
         const val BLOCK_ERROR = "Kullanıcı engellenemedi, tekrar dene."
         const val LOAD_ERROR = "Anı yüklenemedi. İnternet bağlantını kontrol et."
     }

@@ -65,7 +65,7 @@ class PublicNoteFragment : Fragment(R.layout.fragment_public_note) {
             nav.navigate(PublicNoteFragmentDirections.publicNoteToProfile(loaded.note.ownerId))
         }
 
-        // "Şikayet et" menüsü kendi notumda gizlenir
+        // "Şikâyet et" menüsü kendi notumda gizlenir
         requireActivity().addMenuProvider(object : MenuProvider {
             override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
                 menuInflater.inflate(R.menu.menu_public_note, menu)
@@ -90,11 +90,11 @@ class PublicNoteFragment : Fragment(R.layout.fragment_public_note) {
                 }
                 if (menuItem.itemId == R.id.action_report_user) {
                     val name = (viewModel.state.value as? PublicNoteState.Loaded)?.note?.ownerName.orEmpty()
-                    requireContext().showReportDialog("$name neden şikayet ediliyor?", ReportReasons.USER) { viewModel.reportAuthor(it) }
+                    requireContext().showReportDialog("$name neden şikâyet ediliyor?", ReportReasons.USER) { viewModel.reportAuthor(it) }
                     return true
                 }
                 if (menuItem.itemId != R.id.action_report) return false
-                requireContext().showReportDialog("Bu anı neden şikayet ediliyor?", ReportReasons.NOTE) { viewModel.report(it) }
+                requireContext().showReportDialog("Bu anı neden şikâyet ediliyor?", ReportReasons.NOTE) { viewModel.report(it) }
                 return true
             }
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)

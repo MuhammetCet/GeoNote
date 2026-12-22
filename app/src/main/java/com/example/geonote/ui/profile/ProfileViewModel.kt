@@ -188,10 +188,10 @@ class ProfileViewModel @Inject constructor(
             try {
                 val error = discoverRepository.reportUser(current.profile.uid, reason).exceptionOrNull()
                 _message.tryEmit(when (error) {
-                    null -> "Şikayetin alındı, teşekkürler."
+                    null -> "Şikâyetin alındı, teşekkürler."
                     is DiscoverError.AlreadyReported -> "Bu kişiyi zaten bildirdin."
                     is DiscoverError.Queued -> "Bağlantı yok; bağlanınca gönderilecek."
-                    else -> "Şikayet gönderilemedi, tekrar dene."
+                    else -> "Şikâyet gönderilemedi, tekrar dene."
                 })
             } finally {
                 reportInFlight = false

@@ -69,7 +69,7 @@ class DiscoverViewModel @Inject constructor(
     private val _suggestionsLoading = MutableStateFlow(false)
     val suggestionsLoading: StateFlow<Boolean> = _suggestionsLoading.asStateFlow()
 
-    // Bitmiş bir sorgu hiç sonuç döndürmediyse true ("Sonuç bulunamadı" satırı)
+    // Bitmiş bir sorgu hiç sonuç döndürmediyse true ("Sonuç bulunamadı." satırı)
     private val _noResults = MutableStateFlow(false)
     val noResults: StateFlow<Boolean> = _noResults.asStateFlow()
 
