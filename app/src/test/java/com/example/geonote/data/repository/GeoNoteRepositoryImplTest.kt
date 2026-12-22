@@ -305,4 +305,40 @@ class GeoNoteRepositoryImplTest {
         repo.syncUsyncedNotes()
         assertEquals(1, remote.uploaded.size)
     }
+
+    @Test
+    fun suspiciousNote_isUploadedAsPending_andApprovalComesBack() = runTest {
+        val text = "aptal rehber"
+        repo.insertNote(note(isPublic = true).copy(title = text))
+        assertEquals("pending", remote.uploaded.last().visibility)
+        assertEquals("pending", local.getNoteById("n1")!!.review)
+        // Yönetici onayladı: sonraki eşitlemede telefona yansır, fotoğraf vb. düzenleme onayı düşürmez
+        remote.myNotes = listOf(remote.uploaded.last().copy(visibility = "public"))
+        remote.fromServer = true
+        repo.syncUsyncedNotes()
+        val approved = local.getNoteById("n1")!!
+        assertEquals("approved", approved.review)
+        repo.insertNote(approved.copy(latitude = 40.0))
+        assertEquals("public", remote.uploaded.last().visibility)
+    }
+
+    @Test
+    fun unapprovedName_sendsPublicNotesToReview() = runTest {
+        auth.nameApproved = false
+        repo.insertNote(note(isPublic = true))
+        assertEquals("pending", remote.uploaded.last().visibility)
+    }
+
+    @Test
+    fun alreadyPublishedBannedNote_isTakenDownOnSync() = runTest {
+        remote.myNotes = listOf(NoteNetwork(id = "x", title = "siktir", description = "", ownerId = "u1", visibility = "public"))
+        remote.fromServer = true
+        repo.syncUsyncedNotes()
+        assertFalse(local.getNoteById("x")!!.isSynced)
+        remote.myNotes = emptyList() // sunucu yeni durumu döndürene dek
+        remote.fromServer = false
+        repo.syncUsyncedNotes()
+        assertEquals("rejected", remote.uploaded.last().visibility)
+        assertEquals("rejected", local.getNoteById("x")!!.review)
+    }
 }

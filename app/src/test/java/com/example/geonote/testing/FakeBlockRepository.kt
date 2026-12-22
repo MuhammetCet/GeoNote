@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 
 class FakeBlockRepository : BlockRepository {
     override val blocked = MutableStateFlow<List<BlockedUser>>(emptyList())
+    override val blockedBy = MutableStateFlow<Set<String>>(emptySet())
     var fail = false
 
     override suspend fun ensureLoaded() = Unit

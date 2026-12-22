@@ -106,7 +106,16 @@
         <action
             android:id="@+id/profileToPublicNote"
             app:destination="@id/publicNoteFragment" />
+        <action
+            android:id="@+id/profileToModeration"
+            app:destination="@id/moderationFragment" />
     </fragment>
+    <!-- Yalnız yönetici hesabında Profil'den açılır -->
+    <fragment
+        android:id="@+id/moderationFragment"
+        android:name="com.example.geonote.ui.moderation.ModerationFragment"
+        android:label="Yönetim"
+        tools:layout="@layout/fragment_moderation" />
     <!-- Başka bir kullanıcının profili: sekme değil, geri oklu ayrı ekran -->
     <fragment
         android:id="@+id/userProfileFragment"

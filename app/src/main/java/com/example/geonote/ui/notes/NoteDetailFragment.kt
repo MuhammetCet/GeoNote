@@ -656,7 +656,9 @@ class NoteDetailFragment : Fragment(R.layout.fragment_note_detail) {
         // Reddedildiyse ekran açık kalır, hata saveError ile toast (ya da konum izni diyaloğu) olarak gösterilir
         if (accepted) {
             binding.fabSaveNote.isEnabled = false // çift dokunuşa karşı
-            if (currentLatitude == 0.0 && currentLongitude == 0.0) {
+            if (viewModel.needsReview(title, description, binding.switchPublic.isChecked)) {
+                Toast.makeText(requireContext(), "Anın kaydedildi. İncelendikten sonra herkese açılacak.", Toast.LENGTH_LONG).show()
+            } else if (currentLatitude == 0.0 && currentLongitude == 0.0) {
                 Toast.makeText(requireContext(), "Anı konumsuz kaydedildi, haritada görünmeyecek.", Toast.LENGTH_SHORT).show()
             }
             findNavController().popBackStack()

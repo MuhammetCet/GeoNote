@@ -1,5 +1,8 @@
 package com.example.geonote.data.model
 
+import com.example.geonote.data.moderation.ContentFilter
+import com.example.geonote.data.moderation.Verdict
+
 // Kullanıcının kendi düzenleyebildiği profil bilgileri (görünen ad ve katılma tarihi değişmez).
 // Sınırlar Firestore güvenlik kurallarıyla aynıdır; ikisi de uyumlu kalmalı.
 data class ProfileDetails(
@@ -24,6 +27,7 @@ data class ProfileDetails(
             return when {
                 b.length > MAX_BIO -> fail("Hakkımda en fazla $MAX_BIO karakter olabilir.")
                 c.length > MAX_CITY -> fail("Şehir en fazla $MAX_CITY karakter olabilir.")
+                ContentFilter.check(b, c) != Verdict.CLEAN -> fail("Hakkımda ya da şehir uygunsuz olabilecek bir ifade içeriyor. Değiştirip tekrar dene.")
                 i.size > MAX_INTERESTS -> fail("En fazla $MAX_INTERESTS ilgi alanı seçebilirsin.")
                 i.any { it !in INTERESTS } -> fail("Geçersiz ilgi alanı.")
                 !ig.matches(INSTAGRAM) -> fail("Instagram kullanıcı adı yalnızca harf, rakam, nokta ve alt çizgi içerebilir.")

@@ -51,12 +51,15 @@ suspend fun updateSyncStatus(noteId: String)
     @Query(
         "UPDATE notes_table SET title = :title, description = :description, latitude = :latitude, " +
             "longitude = :longitude, timestamp = :timestamp, isPublic = :isPublic, thumb = :thumb, " +
-            "photoVersion = :photoVersion WHERE id = :id AND isSynced = 1"
+            "photoVersion = :photoVersion, review = :review WHERE id = :id AND isSynced = 1"
     )
     suspend fun updateIfSynced(
         id: String, title: String, description: String, latitude: Double, longitude: Double,
-        timestamp: Long, isPublic: Boolean, thumb: String, photoVersion: Long
+        timestamp: Long, isPublic: Boolean, thumb: String, photoVersion: Long, review: String
     ): Int
+
+    @Query("UPDATE notes_table SET review = :review WHERE id = :id")
+    suspend fun setReview(id: String, review: String)
 
     @Query("DELETE FROM notes_table WHERE id = :id AND isSynced = 1")
     suspend fun deleteIfSynced(id: String): Int

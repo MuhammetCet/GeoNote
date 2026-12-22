@@ -16,6 +16,8 @@ interface AuthRepository {
     suspend fun refreshVerification(): Result<Boolean>
     suspend fun getProfile(uid: String): UserProfile?
     suspend fun myDisplayName(): String?
+    // false: adım onay bekliyor/reddedildi; herkese açık anılarım önce yöneticiye gider
+    suspend fun isMyNameApproved(): Boolean
     suspend fun createProfile(displayName: String): Result<Unit>
     // Tek WriteBatch: ya hepsi yazılır ya hiçbiri. null olan parça yazılmaz.
     // Zaman aşımı çağıranın işidir (çevrimdışıyken commit dönmez, yazma Firestore kuyruğunda kalır).

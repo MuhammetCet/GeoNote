@@ -41,7 +41,7 @@ Her yeni sürümde `app/build.gradle.kts` içindeki `versionCode` bir artırıl�
 - **Reklam:** Yok.
 - **Uygulama erişimi:** Giriş gerekir. İnceleme ekibi için e-postası doğrulanmış ayrı bir deneme hesabı aç, bilgilerini buraya değil Play Console'a yaz.
 - **Hedef kitle:** 13 yaş ve üzeri.
-- **İçerik derecelendirmesi:** Kullanıcılar içerik paylaşır: evet. Konum başkalarıyla paylaşılır: evet. Şikâyet ve engelleme: var.
+- **İçerik derecelendirmesi:** Kullanıcılar içerik paylaşır: evet. Konum başkalarıyla paylaşılır: evet. Şikâyet (anı ve kişi), iki yönlü engelleme ve yayın öncesi içerik denetimi: var.
 
 ### Veri güvenliği
 Aktarımda şifreleme: evet. Silme isteği: evet. Üçüncü taraflarla paylaşım: hayır (Firebase hizmet sağlayıcıdır).
@@ -68,3 +68,9 @@ Aktarımda şifreleme: evet. Silme isteği: evet. Üçüncü taraflarla paylaş�
 6. Süre dolunca üretim erişimi iste, onaydan sonra yayınla.
 
 Yayından sonra Firestore'daki `reports` koleksiyonunu düzenli kontrol et.
+
+## Yönetici hesabı
+
+Firebase konsolu → Firestore → Data: `admins` koleksiyonunda belge kimliği **senin kullanıcı UID'in** olan bir belge oluştur (UID: Authentication → Users). Alan olarak `not: "yönetici"` yeterli. Bu hesapla girince Profil'de **Yönetim** düğmesi çıkar. Bildirim gönderilmez; bekleyenleri düzenli kontrol et.
+
+Kelime listesini değiştirirsen `ContentFilter.kt` ve `firestore.rules` birlikte değişmeli, kurallar yeniden yayınlanmalı.

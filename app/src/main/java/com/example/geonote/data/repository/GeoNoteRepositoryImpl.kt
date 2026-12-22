@@ -6,8 +6,12 @@ import com.example.geonote.data.datasource.local.LocalDataSource
 import com.example.geonote.data.datasource.remote.CoverChange
 import com.example.geonote.data.datasource.remote.RemoteDataSource
 import com.example.geonote.data.model.NoteEntity
+import com.example.geonote.data.model.reviewOf
 import com.example.geonote.data.model.toEntity
 import com.example.geonote.data.model.toNetwork
+import com.example.geonote.data.moderation.ContentFilter
+import com.example.geonote.data.moderation.Verdict
+import com.example.geonote.data.moderation.Visibility
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
@@ -107,7 +111,9 @@ class GeoNoteRepositoryImpl @Inject constructor(
             else -> CoverChange.Keep
         }
         val timeout = if (cover is CoverChange.Put) PHOTO_UPLOAD_TIMEOUT_MS else UPLOAD_TIMEOUT_MS
-        when (raced(timeout) { remoteDataSource.addNoteToFireBase(fresh.toNetwork(name), cover) }) {
+        // Şüpheli metin ya da onaysız kullanıcı adı: "pending" olarak gider, yönetici onaylayınca yayınlanır
+        val network = fresh.toNetwork(name, authRepository.isMyNameApproved())
+        when (raced(timeout) { remoteDataSource.addNoteToFireBase(network, cover) }) {
             is Raced.Done -> Unit
             Raced.TimedOut -> {
                 Log.w("SyncError", "Yükleme zaman aşımı (${fresh.id}), sonra tekrar denenecek.")
@@ -115,7 +121,10 @@ class GeoNoteRepositoryImpl @Inject constructor(
             }
             Raced.Aborted -> return Upload.ABORTED
         }
-        if (localDataSource.markSyncedIfUnchanged(fresh) == 0 && localDataSource.getNoteById(noteId) == null) {
+        if (localDataSource.markSyncedIfUnchanged(fresh) > 0) {
+            val review = reviewOf(network.visibility, fresh.title, fresh.description)
+            if (review != fresh.review) localDataSource.setReview(noteId, review)
+        } else if (localDataSource.getNoteById(noteId) == null) {
             try {
                 raced { remoteDataSource.deleteFromFireBase(noteId, fresh.hasHadPhoto()) }
             } catch (e: Exception) {
@@ -232,7 +241,15 @@ val uid = authRepository.currentUserId ?: return flowOf(emptyList())
                 if (authRepository.currentUserId != uid) return
                 if (remoteNote.id in deletedIds) continue
                 val local = localDataSource.getNoteById(remoteNote.id)
-                if (local == null) localDataSource.insertNote(remoteNote.toEntity(isSynced = true))
+                // Süzgeçten önce yayınlanmış yasaklı içerik: senkronsuz işaretlenir, sonraki yüklemede yayından kalkar
+                val takeDown = remoteNote.visibility == Visibility.PUBLIC &&
+                    ContentFilter.check(remoteNote.title, remoteNote.description) == Verdict.BANNED
+                if (takeDown) {
+                    if (local == null || local.isSynced) {
+                        localDataSource.insertNote(remoteNote.toEntity(isSynced = false)
+                            .copy(photoVersion = local?.photoVersion ?: if (remoteNote.thumb.isEmpty()) 0L else 1L))
+                    }
+                } else if (local == null) localDataSource.insertNote(remoteNote.toEntity(isSynced = true))
                 else if (local.isSynced && fromServer) refreshFromCloud(local, remoteNote.toEntity(isSynced = true))
             }
             if (!fromServer) return

@@ -4,11 +4,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.geonote.R
 import com.example.geonote.data.model.NoteEntity
+import com.example.geonote.data.moderation.ReviewState
 import com.example.geonote.databinding.ItemNoteBinding
 
 class NotesAdapter(private val onNoteClick: (NoteEntity, View) -> Unit) : ListAdapter<NoteEntity, NotesAdapter.NoteCardHolder>(NoteDiffCallBack) {
@@ -40,10 +42,17 @@ class NotesAdapter(private val onNoteClick: (NoteEntity, View) -> Unit) : ListAd
                 onNoteClick(note, binding.root)
             }
             binding.executePendingBindings()
+            val review = when (note.review) {
+                ReviewState.PENDING -> "Onay bekliyor"
+                ReviewState.REJECTED -> "Yayınlanmadı"
+                else -> null
+            }
+            binding.txtReview.text = review
+            binding.txtReview.isVisible = review != null
             // Görünürlük hapı: herkese açık = orman yeşili, özel = soluk gri (yalnız görsel)
             val ctx = binding.root.context
-            val tint = if (note.isPublic) R.color.orman else R.color.soluk
-            val pill = if (note.isPublic) R.drawable.bg_pill_orman else R.drawable.bg_pill
+            val tint = if (note.isPublic && review == null) R.color.orman else R.color.soluk
+            val pill = if (note.isPublic && review == null) R.drawable.bg_pill_orman else R.drawable.bg_pill
             binding.imgVisibility.imageTintList = ContextCompat.getColorStateList(ctx, tint)
             binding.pillVisibility.setBackgroundResource(pill)
         }

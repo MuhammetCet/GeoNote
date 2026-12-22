@@ -32,6 +32,8 @@ import com.example.geonote.databinding.DialogDeleteAccountBinding
 import com.example.geonote.databinding.FragmentProfileBinding
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
+import com.example.geonote.ui.common.ReportReasons
+import com.example.geonote.ui.common.showReportDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -88,6 +90,14 @@ class ProfileFragment : Fragment() {
         binding.btnProfileRetry.setOnClickListener { viewModel.retry() }
         binding.btnEditProfile.setOnClickListener { showEditSheet() }
         binding.btnBlockUser.setOnClickListener { onBlockClicked() }
+        binding.btnReportUser.setOnClickListener {
+            val name = (viewModel.state.value as? ProfileState.Loaded)?.profile?.displayName ?: return@setOnClickListener
+            requireContext().showReportDialog("$name neden şikayet ediliyor?", ReportReasons.USER) { viewModel.reportUser(it) }
+        }
+        binding.btnModeration.setOnClickListener {
+            val nav = findNavController()
+            if (nav.currentDestination?.id == R.id.profileFragment) nav.navigate(R.id.profileToModeration)
+        }
         binding.avatarContainer.setOnClickListener {
             if (binding.btnChangePhoto.isVisible) showPhotoOptions()
         }
@@ -104,6 +114,12 @@ class ProfileFragment : Fragment() {
                     }
                 }
                 launch { viewModel.signOutWarning.collect { showSignOutWarning(it) } }
+                launch {
+                    viewModel.moderationCount.collect { count ->
+                        binding.btnModeration.isVisible = count != null
+                        binding.btnModeration.text = if (count == null || count == 0) "🛡️ Yönetim" else "🛡️ Yönetim ($count bekliyor)"
+                    }
+                }
                 launch { viewModel.blockedList.collect { showBlockedList(it) } }
                 launch { viewModel.signedOut.collect { restartApp() } }
                 launch { viewModel.photoBusy.collect { binding.progressPhoto.isVisible = it } }
@@ -111,7 +127,9 @@ class ProfileFragment : Fragment() {
         }
 
         // Sekmede argüman yok (kendi profilim); başka profilde userId gelir
-        viewModel.load(arguments?.getString("userId").orEmpty())
+        val userId = arguments?.getString("userId").orEmpty()
+        viewModel.load(userId)
+        if (userId.isEmpty()) viewModel.refreshModeration()
     }
 
     private fun render(state: ProfileState) {
@@ -126,7 +144,7 @@ class ProfileFragment : Fragment() {
                 listOf(
                     binding.txtProfileCity, binding.txtProfileDot, binding.txtProfileBio,
                     binding.chipGroupProfileInterests, binding.rowSocials, binding.txtSocialsPrivate,
-                    binding.btnEditProfile, binding.btnBlockUser, binding.bannerVerify,
+                    binding.btnEditProfile, binding.btnBlockUser, binding.btnReportUser, binding.bannerVerify,
                     binding.txtProfileNotesHeader, binding.txtProfileNoPublic, binding.imgProfilePhoto, binding.btnChangePhoto,
                     binding.avatarContainer, binding.txtProfileName, binding.layoutProfileStats
                 ).forEach { it.isVisible = false }
@@ -221,7 +239,12 @@ class ProfileFragment : Fragment() {
             else View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         val date = SimpleDateFormat("MMMM yyyy", Locale("tr")).format(Date(profile.createdAt))
-        binding.txtProfileJoined.text = "Katılma: $date"
+        binding.txtProfileJoined.text = "Katılma: $date" + when {
+            !state.isMe -> ""
+            profile.nameStatus == "pending" -> "\nKullanıcı adın onay bekliyor"
+            profile.nameStatus == "rejected" -> "\nPaylaşımların onaya tabi"
+            else -> ""
+        }
 
         val hasCity = profile.city.isNotBlank()
         binding.txtProfileCity.isVisible = hasCity
@@ -287,6 +310,7 @@ class ProfileFragment : Fragment() {
         binding.bannerVerify.isVisible = state.isMe && !state.isVerified
 
         binding.btnBlockUser.isVisible = !state.isMe
+        binding.btnReportUser.isVisible = !state.isMe
         binding.btnBlockUser.text = if (state.isBlocked) "Engeli kaldır" else "Kullanıcıyı engelle"
 
         val shownNotes = if (state.isBlocked) emptyList() else state.publicNotes

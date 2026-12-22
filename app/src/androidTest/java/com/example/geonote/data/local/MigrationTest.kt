@@ -35,7 +35,7 @@ class MigrationTest {
         createVersion1Database()
 
         val db = Room.databaseBuilder(context, GeoNoteDataBase::class.java, testDbName)
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
             .build()
         try {
             val note = db.getNoteDao().getNoteById("n1")
@@ -44,6 +44,7 @@ class MigrationTest {
             assertEquals("", note.ownerId)
             assertFalse(note.isPublic)
             assertFalse(note.isSynced)
+            assertEquals("", note.review)
         } finally {
             db.close()
         }

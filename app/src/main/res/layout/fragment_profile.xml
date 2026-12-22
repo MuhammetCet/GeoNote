@@ -405,6 +405,18 @@
             android:textStyle="bold"
             android:visibility="gone" />
 
+        <!-- Yalnız yönetici hesabında -->
+        <Button
+            android:id="@+id/btnModeration"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="16dp"
+            android:text="Yönetim"
+            android:textAllCaps="false"
+            android:textColor="@color/okyanus"
+            android:visibility="gone" />
+
         <!-- Yalnız başkasının profilinde -->
         <Button
             android:id="@+id/btnBlockUser"
@@ -414,6 +426,17 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="8dp"
             android:text="Kullanıcıyı engelle"
+            android:textAllCaps="false"
+            android:textColor="@color/kirmizi_koyu"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnReportUser"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="16dp"
+            android:text="Kişiyi şikayet et"
             android:textAllCaps="false"
             android:textColor="@color/kirmizi_koyu"
             android:visibility="gone" />

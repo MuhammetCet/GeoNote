@@ -35,6 +35,8 @@ class ProfileViewModelTest {
     private val photos = FakePhotoEncoder()
     private val blocks = com.example.geonote.testing.FakeBlockRepository()
 
+    private val moderation = com.example.geonote.testing.FakeModerationRepository()
+
     @Before
     fun setUp() {
         auth = FakeAuthRepository().apply {
@@ -43,7 +45,7 @@ class ProfileViewModelTest {
         }
         notes = FakeGeoNoteRepository()
         discover = FakeDiscoverRepository()
-        viewModel = ProfileViewModel(auth, notes, discover, photos, blocks)
+        viewModel = ProfileViewModel(auth, notes, discover, photos, blocks, moderation)
     }
 
     @Test
@@ -529,5 +531,15 @@ class ProfileViewModelTest {
         viewModel.deleteAccount("a1b2c3")
         assertEquals(1, auth.deleteAccountPasswords.size)
         auth.deleteAccountGate!!.complete(Unit)
+    }
+
+    @Test
+    fun moderationCount_onlyForAdmin() {
+        viewModel.refreshModeration()
+        assertEquals(null, viewModel.moderationCount.value)
+        assertEquals(0, moderation.queueCalls)
+        moderation.admin = true
+        viewModel.refreshModeration()
+        assertEquals(0, viewModel.moderationCount.value)
     }
 }

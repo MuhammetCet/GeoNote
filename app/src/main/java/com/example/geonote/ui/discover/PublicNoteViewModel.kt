@@ -3,6 +3,7 @@ package com.example.geonote.ui.discover
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.geonote.data.model.PublicNote
 import com.example.geonote.data.repository.AuthRepository
 import com.example.geonote.data.repository.BlockRepository
 import com.example.geonote.data.repository.DiscoverError
@@ -214,7 +215,13 @@ class PublicNoteViewModel @Inject constructor(
         }
     }
 
-    fun report(reason: String) {
+    fun report(reason: String) = sendReport(ALREADY_REPORTED) { discoverRepository.report(noteId, reason) }
+
+    // Anıyı değil, yazarını şikâyet eder
+    fun reportAuthor(reason: String) =
+        sendReport(USER_ALREADY_REPORTED) { discoverRepository.reportUser(it.ownerId, reason) }
+
+    private fun sendReport(alreadyMessage: String, send: suspend (PublicNote) -> Result<Unit>) {
         val current = _state.value as? PublicNoteState.Loaded ?: return
         if (current.isMine) return
         if (!current.canInteract) {
@@ -225,9 +232,9 @@ class PublicNoteViewModel @Inject constructor(
         reportInFlight = true
         viewModelScope.launch {
             try {
-                val result = discoverRepository.report(noteId, reason)
+                val result = send(current.note)
                 when {
-                    result.exceptionOrNull() is DiscoverError.AlreadyReported -> _message.tryEmit(ALREADY_REPORTED)
+                    result.exceptionOrNull() is DiscoverError.AlreadyReported -> _message.tryEmit(alreadyMessage)
                     result.isSuccess -> _message.tryEmit("Şikayetin alındı, teşekkürler.")
                     result.isQueued() -> _message.tryEmit(QUEUED_MESSAGE)
                     else -> _message.tryEmit(REPORT_ERROR)
@@ -247,6 +254,7 @@ class PublicNoteViewModel @Inject constructor(
         const val VERIFY_MESSAGE = "Bunun için önce e-postanı doğrula (Profil sekmesi)."
         const val GENERIC_ERROR = "İşlem tamamlanamadı, tekrar dene."
         const val ALREADY_REPORTED = "Bu anıyı zaten bildirdin."
+        const val USER_ALREADY_REPORTED = "Bu kişiyi zaten bildirdin."
         const val REPORT_ERROR = "Şikayet gönderilemedi, tekrar dene."
         const val BLOCK_ERROR = "Kullanıcı engellenemedi, tekrar dene."
         const val LOAD_ERROR = "Anı yüklenemedi. İnternet bağlantını kontrol et."

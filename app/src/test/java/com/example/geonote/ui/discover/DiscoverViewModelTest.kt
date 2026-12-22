@@ -352,4 +352,14 @@ class DiscoverViewModelTest {
         viewModel.selectPlace(anitkabir)
         assertEquals(1, repo.areaCalls)
     }
+
+    @Test
+    fun usersWhoBlockedMe_andBannedText_areHidden() = runTest {
+        repo.areaResult = Result.success(listOf(
+            note("a", 41.0, 1), note("b", 41.0, 1).copy(ownerId = "beniEngelleyen"),
+            note("c", 41.0, 1).copy(description = "siktir")))
+        blocks.blockedBy.value = setOf("beniEngelleyen")
+        viewModel.onAreaChanged(41.0, 29.0, 5000.0)
+        assertEquals(listOf("a"), (viewModel.state.value as DiscoverState.Loaded).notes.map { it.id })
+    }
 }

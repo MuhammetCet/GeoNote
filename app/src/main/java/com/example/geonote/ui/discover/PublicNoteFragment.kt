@@ -24,6 +24,8 @@ import androidx.navigation.fragment.findNavController
 import com.example.geonote.R
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.geonote.databinding.FragmentPublicNoteBinding
+import com.example.geonote.ui.common.ReportReasons
+import com.example.geonote.ui.common.showReportDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -37,8 +39,6 @@ class PublicNoteFragment : Fragment(R.layout.fragment_public_note) {
 
     private var _binding: FragmentPublicNoteBinding? = null
     private val binding get() = _binding!!
-
-    private val reasons = arrayOf("Uygunsuz içerik", "Yanlış konum", "Spam", "Diğer")
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -74,6 +74,7 @@ class PublicNoteFragment : Fragment(R.layout.fragment_public_note) {
             override fun onPrepareMenu(menu: Menu) {
                 val loaded = viewModel.state.value as? PublicNoteState.Loaded
                 menu.findItem(R.id.action_report)?.isVisible = loaded != null && !loaded.isMine
+                menu.findItem(R.id.action_report_user)?.isVisible = loaded != null && !loaded.isMine
                 menu.findItem(R.id.action_block)?.isVisible = loaded != null && !loaded.isMine
                 menu.findItem(R.id.action_share)?.isVisible = loaded?.note?.isPublic == true
             }
@@ -87,8 +88,13 @@ class PublicNoteFragment : Fragment(R.layout.fragment_public_note) {
                     showBlockDialog()
                     return true
                 }
+                if (menuItem.itemId == R.id.action_report_user) {
+                    val name = (viewModel.state.value as? PublicNoteState.Loaded)?.note?.ownerName.orEmpty()
+                    requireContext().showReportDialog("$name neden şikayet ediliyor?", ReportReasons.USER) { viewModel.reportAuthor(it) }
+                    return true
+                }
                 if (menuItem.itemId != R.id.action_report) return false
-                showReportDialog()
+                requireContext().showReportDialog("Bu anı neden şikayet ediliyor?", ReportReasons.NOTE) { viewModel.report(it) }
                 return true
             }
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
@@ -215,16 +221,6 @@ class PublicNoteFragment : Fragment(R.layout.fragment_public_note) {
             .setTitle("$name engellensin mi?")
             .setMessage(R.string.block_explanation)
             .setPositiveButton("Engelle") { _, _ -> viewModel.blockAuthor() }
-            .setNegativeButton("Vazgeç", null)
-            .show()
-    }
-
-    private fun showReportDialog() {
-        var selected = 0
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Şikayet et")
-            .setSingleChoiceItems(reasons, selected) { _, which -> selected = which }
-            .setPositiveButton("Gönder") { _, _ -> viewModel.report(reasons[selected]) }
             .setNegativeButton("Vazgeç", null)
             .show()
     }

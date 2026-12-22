@@ -22,3 +22,12 @@ val MIGRATION_2_3: Migration = object : Migration(2, 3) {
         MIGRATION_2_3_SQL.forEach { db.execSQL(it) }
     }
 }
+
+// İnceleme durumu (onay bekliyor / yayından kaldırıldı)
+val MIGRATION_3_4_SQL = listOf("ALTER TABLE notes_table ADD COLUMN review TEXT NOT NULL DEFAULT ''")
+
+val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_3_4_SQL.forEach { db.execSQL(it) }
+    }
+}

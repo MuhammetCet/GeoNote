@@ -19,6 +19,6 @@
     <string name="terms_of_use" translatable="false">Kullanım koşulları</string>
     <string name="terms_url" translatable="false">https://muhammetcet.github.io/GeoNote/kosullar.html</string>
     <string name="privacy_policy_url" translatable="false">https://muhammetcet.github.io/GeoNote/gizlilik.html</string>
-    <string name="block_explanation">Anılarını Keşfet\'te görmezsin. Engellediğin kişiye haber verilmez; o, herkese açık anılarını görmeye devam edebilir. Engeli Profili Düzenle bölümünden kaldırabilirsin.</string>
+    <string name="block_explanation">Birbirinizin anılarını görmezsiniz. Engellediğin kişiye haber verilmez. Engeli Profili Düzenle bölümünden kaldırabilirsin.</string>
     <string name="profile_no_public">Henüz herkese açık anı yok.</string>
 </resources>

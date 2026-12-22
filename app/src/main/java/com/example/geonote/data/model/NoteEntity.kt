@@ -15,7 +15,8 @@ data class NoteEntity(@PrimaryKey val id : String= UUID.randomUUID().toString()/
     val ownerId: String = "",//notun sahibi (kullanıcı uid)
     val isPublic: Boolean = false,//herkese açık mı
     val thumb: String = "",//kapak fotoğrafının küçük hâli (Base64 JPEG), "" = fotoğraf yok
-    val photoVersion: Long = 0//0 = hiç fotoğraf olmadı; her değişiklikte artar
+    val photoVersion: Long = 0,//0 = hiç fotoğraf olmadı; her değişiklikte artar
+    val review: String = ""//ReviewState: "" | pending | rejected | approved
 ){
 
 }

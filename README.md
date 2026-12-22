@@ -9,7 +9,8 @@ GeoNote, seyahat günlüğü tutmanı sağlayan bir Android uygulamasıdır. Git
 - **Kapak fotoğrafı:** Her anıya bir fotoğraf. Yüklenmeden küçültülür, içindeki konum bilgisi (EXIF) silinir.
 - **Herkese açık / özel anılar:** Her anı için görünürlük seç.
 - **Keşfet:** Harita ve uydu görünümü, bölgeye göre herkese açık anılar, "işe yaradı / yaramadı" oyları ve şikâyet.
-- **Engelleme:** İstemediğin kullanıcının anılarını gizle, istediğin zaman geri al.
+- **Engelleme:** İki taraf da birbirinin anılarını görmez; istediğin zaman geri al.
+- **İçerik denetimi:** Türkçe uygunsuz kelime süzgeci (uygulama + Firestore kuralları), şüpheli paylaşımlar için yönetici onayı, anı ve kişi şikâyeti.
 - **Paylaşma:** Herkese açık anıyı görsel kart olarak başka uygulamalara gönder (koordinat paylaşılmaz).
 - **Karanlık mod:** Sistem ayarını izler; harita da koyulaşır.
 - **Profil:** Biyografi, şehir, ilgi alanları, fotoğraf; Instagram, X, TikTok ve Facebook bağlantıları (herkese açık ya da gizli tercihi).

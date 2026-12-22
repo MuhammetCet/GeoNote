@@ -4,6 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.geonote.data.model.NoteEntity
+import com.example.geonote.data.moderation.ContentFilter
+import com.example.geonote.data.moderation.ReviewState
+import com.example.geonote.data.moderation.Verdict
 import com.example.geonote.data.repository.AuthRepository
 import com.example.geonote.data.repository.GeoNoteRepository
 import com.example.geonote.data.repository.PhotoChange
@@ -297,6 +300,10 @@ class NoteViewModel @Inject constructor(
             _saveError.tryEmit("Başlık en fazla 60 karakter olabilir.")
             return false
         }
+        if (isPublic && ContentFilter.check(title, description) == Verdict.BANNED) {
+            _saveError.tryEmit("Uygunsuz ifade var; bu anı herkese açık paylaşılamaz.")
+            return false
+        }
         if (isPublic && !authRepository.isEmailVerified) {
             _saveError.tryEmit("Herkese açık paylaşmak için önce e-postanı doğrula (Profil sekmesi).")
             return false
@@ -318,7 +325,10 @@ class NoteViewModel @Inject constructor(
         val existing = loadedNote
         val noteToSave = if (existing != null && existing.id == currentNoteId) {
             // Düzenleme: orijinal zaman damgası korunur
+            val sameText = title == existing.title && description == existing.description
             existing.copy(
+                // Metin değiştiyse eski onay geçmez; kaldırılmış anı yeniden onaya gider
+                review = if (sameText || existing.review == ReviewState.REJECTED) existing.review else ReviewState.NONE,
                 title = title,
                 description = description,
                 latitude = latitude,
@@ -343,6 +353,15 @@ class NoteViewModel @Inject constructor(
             repository.insertNote(noteToSave, photoChange).onFailure { _saveError.tryEmit(SESSION_ENDED) }
         }
         return true
+    }
+
+    // Kaydedilen herkese açık anı önce yöneticinin onayına mı düşecek? (kullanıcıya bilgi vermek için)
+    fun needsReview(title: String, description: String, isPublic: Boolean): Boolean {
+        if (!isPublic) return false
+        val old = loadedNote
+        if (old?.review == ReviewState.REJECTED) return true
+        if (old?.review == ReviewState.APPROVED && old.title == title && old.description == description) return false
+        return ContentFilter.check(title, description) == Verdict.SUSPICIOUS
     }
 
     // Geri tuşunda "Değişiklikler kaydedilsin mi?" sorusu için: ekrandaki değerler kayıtlı

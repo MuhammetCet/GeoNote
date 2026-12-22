@@ -17,4 +17,5 @@ interface DiscoverRepository {
     suspend fun setHelpful(noteId: String, helpful: Boolean): Result<Unit>
     suspend fun setUnhelpful(noteId: String, unhelpful: Boolean): Result<Unit>
     suspend fun report(noteId: String, reason: String): Result<Unit>
+    suspend fun reportUser(uid: String, reason: String): Result<Unit>
 }

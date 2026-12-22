@@ -26,7 +26,8 @@ class AppModule {
     @Singleton//db baglantısı
     fun provideGeoNoteDataBase (@ApplicationContext context: Context)  : GeoNoteDataBase{
         return Room.databaseBuilder(context, GeoNoteDataBase::class.java,"geonote_db")
-            .addMigrations(MIGRATION_1_2, com.example.geonote.data.local.MIGRATION_2_3)
+            .addMigrations(MIGRATION_1_2, com.example.geonote.data.local.MIGRATION_2_3,
+                com.example.geonote.data.local.MIGRATION_3_4)
             .build()
     }
 

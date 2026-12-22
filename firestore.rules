@@ -4,8 +4,33 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function uid() { return request.auth.uid; }
     function verified() { return request.auth.token.email_verified == true; }
+    // Yönetici: Firebase konsolunda admins/<uid> belgesi olan hesap (uygulamadan oluşturulamaz)
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(uid())); }
+
+    // Uygunsuz kelime süzgeci. İki desen ContentFilter.kt ile aynı olmalı (ContentFilterTest denetler).
+    function banned(t) {
+      return t.lower().matches('(?s)(.*[^a-zçğıöşü])?(siktir[a-zçğıöşü]*|sikey[a-zçğıöşü]*|siker[a-zçğıöşü]*|sikim(i|e|in|iz|de|den)?|sikiş[a-zçğıöşü]*|sikece[kğg][a-zçğıöşü]*|sikik(ler)?|amk|amq|aq|amına|amını|amına ko[a-zçğıöşü]*|amina ko[yd][a-zçğıöşü]*|amınak[a-zçğıöşü]*|amcı[kğ][a-zçğıöşü]*|amcik[a-zçğıöşü]*|anan[ıi]z?[ıi]? sik[a-zçğıöşü]*|anas[ıi]n[ıi] sik[a-zçğıöşü]*|orospu[a-zçğıöşü]*|oruspu[a-zçğıöşü]*|orosbu[a-zçğıöşü]*|piç(i|e|in|ler|leri|lik|liği|sin|siniz)?|yarra[kğg][a-zçğıöşü]*|yarağ[a-zçğıöşü]*|yarak|göt(ü|e|ün|üm|ümü|üme|ünü|üne|ünüz|ler|leri|ten|lek|lekler)?|götveren[a-zçğıöşü]*|gotunu|gotune|gotveren[a-zçğıöşü]*|gotlek[a-zçğıöşü]*|ibne(ler|lik|si|yi|ye|nin|sin)?|kahpe[a-zçğıöşü]*|pezeven[kg][a-zçğıöşü]*|gavat(lar|lık)?|puşt(lar|luk|un)?|taşşa[kğ][a-zçğıöşü]*|dalyara[kğ][a-zçğıöşü]*|porno[a-zçğıöşü]*|fuck[a-zçğıöşü]*|motherfuck[a-zçğıöşü]*|bitch(es)?|assholes?|nigg(a|er)s?|cunts?)([^a-zçğıöşü].*)?');
+    }
+    function shady(t) {
+      return t.lower().matches('(?s)(.*[^a-zçğıöşü])?(sik|siki|sikti|sikis|sikise|amina|amın|amı|oç|oc|mk|pic|picler|gotu|pust|taşa[kğ][a-zçğıöşü]*|tasak(lar)?|fahişe[a-zçğıöşü]*|fahise[a-zçğıöşü]*|kancı[kğ][a-zçğıöşü]*|yavşa[kğ][a-zçğıöşü]*|yavsak[a-zçğıöşü]*|sürtü[kğ][a-zçğıöşü]*|surtuk[a-zçğıöşü]*|kaltak[a-zçğıöşü]*|bok|boku|boktan|boklu|şerefsiz[a-zçğıöşü]*|serefsiz[a-zçğıöşü]*|haysiyetsiz[a-zçğıöşü]*|namussuz[a-zçğıöşü]*|geri ?zekal[ıi][a-zçğıöşü]*|salak(lar|ça|lık)?|aptal(lar|ca|lık)?|dangalak[a-zçğıöşü]*|seks|seksi|seksüel[a-zçğıöşü]*|sex[a-zçğıöşü]*|erotik[a-zçğıöşü]*|escort[a-zçğıöşü]*|eskort[a-zçğıöşü]*|esrar|kokain[a-zçğıöşü]*|eroin[a-zçğıöşü]*|uyuşturucu[a-zçğıöşü]*|bahis|kumar|kumarhane[a-zçğıöşü]*|casino[a-zçğıöşü]*|geber[a-zçğıöşü]*|öldürece[kğ][a-zçğıöşü]*|tecavüz[a-zçğıöşü]*|zenci[a-zçğıöşü]*|shit[a-zçğıöşü]*|dick|pussy|porn|whore[a-zçğıöşü]*|slut[a-zçğıöşü]*)([^a-zçğıöşü].*)?');
+    }
+    function nameOk() {
+      return get(/databases/$(db)/documents/users/$(uid())).data.get('nameStatus', '') in ['', 'approved'];
+    }
+    // Şüpheli metin ya da onaysız ad doğrudan 'public' yazılamaz; 'pending' yazılır, yönetici yayınlar
     function okVisibility(d) {
-      return d.visibility == 'private' || (d.visibility == 'public' && verified());
+      return d.visibility in ['private', 'rejected']
+        || (verified() && !banned(d.title) && !banned(d.description)
+          && (d.visibility == 'pending'
+            || (d.visibility == 'public' && !shady(d.title) && !shady(d.description) && nameOk())));
+    }
+    function okVisibilityChange(d, old) {
+      return (old.get('visibility', 'private') != 'rejected' || d.visibility in ['rejected', 'pending'])
+        && (okVisibility(d)
+          // Onaylanmış şüpheli metin değişmediyse yayında kalır
+          || (verified() && old.get('visibility', 'private') == 'public' && d.visibility == 'public'
+            && d.title == old.title && d.description == old.description
+            && !banned(d.title) && !banned(d.description)));
     }
     function myName() {
       return get(/databases/$(db)/documents/users/$(uid())).data.displayName;
@@ -25,11 +50,11 @@ service cloud.firestore {
         && d.timestamp <= request.time.toMillis() + 300000
         && d.ownerName is string && d.ownerName.size() <= 30
         && d.title is string && d.title.size() <= 120
-        && (d.visibility == 'private' || (d.title.size() >= 5 && d.title.size() <= 60))
+        && (d.visibility in ['private', 'rejected'] || (d.title.size() >= 5 && d.title.size() <= 60))
         && d.description is string && d.description.size() <= 5000
         && d.latitude is number && d.latitude >= -90 && d.latitude <= 90
         && d.longitude is number && d.longitude >= -180 && d.longitude <= 180
-        && d.visibility in ['private', 'public']
+        && d.visibility in ['private', 'public', 'pending', 'rejected']
         && d.geohash is string && d.geohash.size() <= 12;
     }
 
@@ -40,8 +65,8 @@ service cloud.firestore {
 
     // Profilde düzenlenebilen alanlar ve sınırları (uygulamadaki ProfileDetails ile aynı)
     function validDetails(d) {
-      return (!('bio' in d) || (d.bio is string && d.bio.size() <= 160))
-        && (!('city' in d) || (d.city is string && d.city.size() <= 40))
+      return (!('bio' in d) || (d.bio is string && d.bio.size() <= 160 && !banned(d.bio)))
+        && (!('city' in d) || (d.city is string && d.city.size() <= 40 && !banned(d.city)))
         && (!('instagram' in d) || (d.instagram is string && d.instagram.matches('^[A-Za-z0-9._]{0,30}$')))
         && (!('interests' in d) || (d.interests is list && d.interests.size() <= 5
           && d.interests.hasOnly(['Doğa', 'Tarih', 'Yemek', 'Deniz', 'Kamp', 'Şehir', 'Müze', 'Fotoğraf'])))
@@ -53,14 +78,21 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if signedIn();
       allow create: if signedIn() && uid() == userId
-        && request.resource.data.keys().hasOnly(['displayName', 'createdAt', 'bio', 'city', 'interests', 'instagram', 'photo', 'socialsPublic'])
+        && request.resource.data.keys().hasOnly(['displayName', 'createdAt', 'bio', 'city', 'interests', 'instagram', 'photo', 'socialsPublic', 'nameStatus'])
         && request.resource.data.displayName is string
+        && !banned(request.resource.data.displayName)
+        && (request.resource.data.get('nameStatus', '') == 'pending'
+          || (!('nameStatus' in request.resource.data) && !shady(request.resource.data.displayName)))
         && request.resource.data.displayName.matches('^[A-Za-zÇĞİÖŞÜçğıöşü0-9 ._]{3,30}$')
         && validDetails(request.resource.data);
       // Sadece sahibi, sadece bu alanları değiştirebilir (görünen ad ve katılma tarihi sabit)
       allow update: if signedIn() && uid() == userId
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bio', 'city', 'interests', 'instagram', 'photo', 'socialsPublic'])
         && validDetails(request.resource.data);
+      // Yönetici yalnız ad incelemesinin sonucunu yazar
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nameStatus'])
+        && request.resource.data.nameStatus in ['approved', 'rejected'];
       // Hesap silme: yalnızca sahibi kendi profilini silebilir
       allow delete: if signedIn() && uid() == userId;
     }
@@ -88,9 +120,36 @@ service cloud.firestore {
         && request.resource.data.createdAt is int;
     }
 
+    // Engellemenin aynası: engellenen kişinin uygulaması engelleyenin anılarını gizlesin diye.
+    // Yalnız engelleyen yazar/siler, yalnız engellenen okur.
+    match /users/{userId}/blockedBy/{blockerId} {
+      allow read: if signedIn() && uid() == userId;
+      allow create, update: if signedIn() && uid() == blockerId && blockerId != userId
+        && request.resource.data.keys().hasOnly(['createdAt'])
+        && request.resource.data.createdAt is int;
+      allow delete: if signedIn() && uid() == blockerId;
+    }
+
+    // Kim yönetici: yalnız kendi kaydını okuyabilir, uygulamadan yazılamaz
+    match /admins/{userId} {
+      allow get: if signedIn() && uid() == userId;
+    }
+
     match /notes/{noteId} {
-      allow read: if signedIn()
-        && (resource.data.ownerId == uid() || resource.data.visibility == 'public');
+      // Tek anı: sahibi beni engellediyse okuyamam
+      allow get: if signedIn()
+        && (resource.data.ownerId == uid()
+          || (resource.data.visibility == 'public'
+            && !exists(/databases/$(db)/documents/users/$(resource.data.ownerId)/blocked/$(uid())))
+          || isAdmin());
+      // Liste sorgusunda kişiye özel engel denetlenemez (Firestore sınırı); onu uygulama süzer
+      allow list: if signedIn()
+        && (resource.data.ownerId == uid() || resource.data.visibility == 'public' || isAdmin());
+
+      // Yönetici yalnız yayın durumunu değiştirir
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visibility'])
+        && request.resource.data.visibility in ['public', 'rejected'];
 
       allow create: if signedIn()
         && request.resource.data.ownerId == uid()
@@ -109,7 +168,7 @@ service cloud.firestore {
           && request.resource.data.get('helpfulCount', 0) == resource.data.get('helpfulCount', 0)
           && request.resource.data.get('unhelpfulCount', 0) == resource.data.get('unhelpfulCount', 0)
           && validNote(request.resource.data, noteId)
-          && okVisibility(request.resource.data))
+          && okVisibilityChange(request.resource.data, resource.data))
         ||
         (resource.data.ownerId != uid()
           && verified()
@@ -145,7 +204,7 @@ service cloud.firestore {
       // Tam kapak fotoğrafı: sahibi ya da (not herkese açıksa) giriş yapan herkes okur
       match /media/{docId} {
         allow read: if signedIn() && resource != null
-          && (resource.data.ownerId == uid() || get(notePath(noteId)).data.visibility == 'public');
+          && (resource.data.ownerId == uid() || get(notePath(noteId)).data.visibility == 'public' || isAdmin());
         // Not ile aynı batch'te yazılabilir: sahiplik yazma sonrası nottan denetlenir
         allow create, update: if signedIn() && docId == 'cover'
           && request.resource.data.keys().hasOnly(['data', 'ownerId'])
@@ -192,14 +251,25 @@ service cloud.firestore {
     // Şikayet belge kimliği "<noteId>_<uid>": aynı kullanıcı aynı anıyı bir kez bildirebilir
     // (ikinci yazma güncelleme olur; yalnızca create izinli olduğu için reddedilir)
     match /reports/{reportId} {
+      allow read, delete: if isAdmin();
       allow create: if signedIn() && verified()
-        && request.resource.data.keys().hasOnly(['noteId', 'reporterId', 'reason', 'createdAt'])
         && request.resource.data.reporterId == uid()
-        && request.resource.data.noteId is string
-        && request.resource.data.noteId.size() <= 64
-        && reportId == request.resource.data.noteId + '_' + uid()
         && request.resource.data.createdAt is int
-        && request.resource.data.reason in ['Uygunsuz içerik', 'Yanlış konum', 'Spam', 'Diğer'];
+        && (noteReport(request.resource.data) || userReport(request.resource.data));
+
+      function noteReport(d) {
+        return d.keys().hasOnly(['noteId', 'reporterId', 'reason', 'createdAt'])
+          && d.noteId is string && d.noteId.size() <= 64
+          && reportId == d.noteId + '_' + uid()
+          && d.reason in ['Uygunsuz içerik', 'Yanlış konum', 'Spam', 'Diğer'];
+      }
+      // Kişi şikâyeti: kimlik "user_<uid>_<şikâyet eden>"
+      function userReport(d) {
+        return d.keys().hasOnly(['userId', 'reporterId', 'reason', 'createdAt'])
+          && d.userId is string && d.userId.size() <= 128 && d.userId != uid()
+          && reportId == 'user_' + d.userId + '_' + uid()
+          && d.reason in ['Uygunsuz kullanıcı adı', 'Uygunsuz profil', 'Taciz veya hakaret', 'Sahte hesap', 'Spam', 'Diğer'];
+      }
     }
   }
 }

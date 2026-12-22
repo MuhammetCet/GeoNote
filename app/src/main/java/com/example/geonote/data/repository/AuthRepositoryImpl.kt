@@ -3,6 +3,8 @@ package com.example.geonote.data.repository
 import com.example.geonote.data.model.ProfileDetails
 import com.example.geonote.data.model.SocialLinks
 import com.example.geonote.data.model.UserProfile
+import com.example.geonote.data.moderation.ContentFilter
+import com.example.geonote.data.moderation.Verdict
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.EmailAuthProvider
@@ -140,7 +142,8 @@ class AuthRepositoryImpl @Inject constructor(
             interests = (doc.get("interests") as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
             instagram = doc.getString("instagram") ?: "",
             photo = doc.getString("photo") ?: "",
-            socialsPublic = doc.getBoolean("socialsPublic") ?: true
+            socialsPublic = doc.getBoolean("socialsPublic") ?: true,
+            nameStatus = doc.getString("nameStatus").orEmpty()
         )
     }
 
@@ -151,6 +154,16 @@ class AuthRepositoryImpl @Inject constructor(
         val name = getProfile(uid)?.displayName ?: return null
         cachedName = uid to name
         return name
+    }
+
+    override suspend fun isMyNameApproved(): Boolean {
+        val profile = currentUserId?.let { getProfile(it) } ?: return true
+        return when (profile.nameStatus) {
+            "approved" -> true
+            // Süzgeçten önce açılmış hesaplar: ad yine de denetlenir
+            "" -> ContentFilter.checkName(profile.displayName) == Verdict.CLEAN
+            else -> false
+        }
     }
 
     override suspend fun createProfile(displayName: String): Result<Unit> = runAuth {
@@ -223,7 +236,9 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     private suspend fun writeProfile(uid: String, displayName: String) {
-        val data = mapOf("displayName" to displayName, "createdAt" to System.currentTimeMillis())
+        val data = mutableMapOf<String, Any>("displayName" to displayName, "createdAt" to System.currentTimeMillis())
+        // Şüpheli ad: hesap açılır ama yönetici onaylayana dek paylaşımları da onaya düşer
+        if (ContentFilter.checkName(displayName) != Verdict.CLEAN) data["nameStatus"] = "pending"
         // Çevrimdışıyken set().await() hiç dönmez; zaman aşımı hata sayılır.
         withTimeout(15_000) { users.document(uid).set(data).await() }
         cachedName = uid to displayName
@@ -264,9 +279,12 @@ class AuthRepositoryImpl @Inject constructor(
             val blocked = withTimeout(DELETE_STEP_TIMEOUT_MS) {
                 userRef.collection("blocked").get(Source.SERVER).await()
             }
-            blocked.documents.chunked(BATCH_LIMIT).forEach { chunk ->
+            blocked.documents.chunked(BATCH_LIMIT / 2).forEach { chunk ->
                 val batch = db.batch()
-                chunk.forEach { batch.delete(it.reference) }
+                chunk.forEach {
+                    batch.delete(it.reference)
+                    batch.delete(users.document(it.id).collection("blockedBy").document(uid))
+                }
                 withTimeout(DELETE_STEP_TIMEOUT_MS) { batch.commit().await() }
             }
             val profileBatch = db.batch()

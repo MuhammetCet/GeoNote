@@ -47,8 +47,10 @@ class LocalDataSourceImpl @Inject constructor(private val geoNoteDao: GeoNoteDao
 
     override suspend fun updateIfSynced(note: NoteEntity): Int = geoNoteDao.updateIfSynced(
         note.id, note.title, note.description, note.latitude, note.longitude,
-        note.timestamp, note.isPublic, note.thumb, note.photoVersion
+        note.timestamp, note.isPublic, note.thumb, note.photoVersion, note.review
     )
+
+    override suspend fun setReview(id: String, review: String) = geoNoteDao.setReview(id, review)
 
     override suspend fun deleteIfSynced(id: String): Int = geoNoteDao.deleteIfSynced(id)
 

@@ -2,6 +2,8 @@ package com.example.geonote.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.geonote.data.moderation.ContentFilter
+import com.example.geonote.data.moderation.Verdict
 import com.example.geonote.data.repository.AuthRepository
 import com.example.geonote.data.repository.GeoNoteRepository
 import kotlinx.coroutines.CancellationException
@@ -40,6 +42,7 @@ class AuthViewModel @Inject constructor(
         val name = displayName.trim()
         val cleanEmail = email.trim()
         if (!isNameValid(name)) return fail(NAME_ERROR)
+        if (ContentFilter.checkName(name) == Verdict.BANNED) return fail(NAME_BANNED)
         if (cleanEmail.isEmpty()) return fail("E-posta boş olamaz.")
         if (password.isEmpty()) return fail("Şifre boş olamaz.")
         // Yeni hesaplarda güçlü şifre: en az 8 karakter, harf ve rakam (girişte uygulanmaz)
@@ -69,6 +72,7 @@ class AuthViewModel @Inject constructor(
     fun completeProfile(displayName: String) {
         val name = displayName.trim()
         if (!isNameValid(name)) return fail(NAME_ERROR)
+        if (ContentFilter.checkName(name) == Verdict.BANNED) return fail(NAME_BANNED)
         _state.value = AuthState.Loading
         viewModelScope.launch {
             authRepository.createProfile(name)
@@ -114,6 +118,7 @@ class AuthViewModel @Inject constructor(
 
     private companion object {
         const val PASSWORD_RULE = "Şifre en az 8 karakter olmalı ve harf ile rakam içermeli."
+        const val NAME_BANNED = "Bu görünen ad uygunsuz bir ifade içeriyor. Başka bir ad seç."
         const val NAME_ERROR =
             "Görünen ad 3-30 karakter olmalı; harf, rakam, boşluk, nokta ve alt çizgi kullanabilirsin."
         // Firestore kuralındaki regex ile aynı olmalı

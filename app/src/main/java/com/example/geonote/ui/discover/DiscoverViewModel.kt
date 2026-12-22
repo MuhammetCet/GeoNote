@@ -3,6 +3,8 @@ package com.example.geonote.ui.discover
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.geonote.data.model.PublicNote
+import com.example.geonote.data.moderation.ContentFilter
+import com.example.geonote.data.moderation.Verdict
 import com.example.geonote.data.repository.BlockRepository
 import com.example.geonote.data.repository.DiscoverError
 import com.example.geonote.data.repository.DiscoverRepository
@@ -153,7 +155,7 @@ class DiscoverViewModel @Inject constructor(
     init {
         // Engelleme/engel kaldırma listeye ve haritaya hemen yansır (ağ isteği yok)
         viewModelScope.launch {
-            blocks.blocked.collect { if (results.isNotEmpty() && job?.isActive != true) publish() }
+            kotlinx.coroutines.flow.merge(blocks.blocked, blocks.blockedBy).collect { if (results.isNotEmpty() && job?.isActive != true) publish() }
         }
     }
 
@@ -167,6 +169,7 @@ class DiscoverViewModel @Inject constructor(
     fun refreshOnReturn() {
         if (lastRadius < 0 || job?.isActive == true || clock() - loadedAt < REFRESH_MILLIS) return
         job = viewModelScope.launch {
+            blocks.ensureLoaded()
             repository.notesInArea(lastLat, lastLng, lastRadius).onSuccess {
                 results = it
                 loadedAt = clock()
@@ -222,8 +225,11 @@ class DiscoverViewModel @Inject constructor(
     }
 
     private fun publish() {
-        val hidden = blocks.blocked.value.map { it.uid }.toSet()
-        val visible = results.filter { it.ownerId !in hidden }
+        // İki yönlü: engellediklerim ve beni engelleyenler. Yasaklı içerik de (süzgeçten önce paylaşılmışsa) gizlenir
+        val hidden = blocks.blocked.value.map { it.uid }.toSet() + blocks.blockedBy.value
+        val visible = results.filter {
+            it.ownerId !in hidden && ContentFilter.check(it.title, it.description, it.ownerName) != Verdict.BANNED
+        }
         _state.value = if (visible.isEmpty()) {
             DiscoverState.Empty
         } else {

@@ -60,6 +60,11 @@ class FakeDiscoverRepository : DiscoverRepository {
         setHelpfulGate?.await()
         return setHelpfulResultFor?.invoke(helpful) ?: setHelpfulResult
     }
+    val userReports = mutableListOf<Pair<String, String>>()
+    override suspend fun reportUser(uid: String, reason: String): Result<Unit> {
+        userReports += uid to reason
+        return reportResult
+    }
     override suspend fun report(noteId: String, reason: String): Result<Unit> {
         reportedReasons.add(reason)
         reportGate?.await()

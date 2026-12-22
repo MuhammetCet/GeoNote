@@ -58,6 +58,9 @@ class FakeAuthRepository : AuthRepository {
         return profile?.displayName
     }
 
+    var nameApproved = true
+    override suspend fun isMyNameApproved(): Boolean = nameApproved
+
     override suspend fun createProfile(displayName: String): Result<Unit> {
         createdProfileName = displayName
         return createProfileResult

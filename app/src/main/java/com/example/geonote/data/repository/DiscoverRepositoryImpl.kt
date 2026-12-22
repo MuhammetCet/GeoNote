@@ -188,17 +188,18 @@ class DiscoverRepositoryImpl @Inject constructor(
         Result.failure(e)
     }
 
-    override suspend fun report(noteId: String, reason: String): Result<Unit> = try {
+    // Kimlik "<noteId>_<uid>" / "user_<uid>_<uid>": aynı kullanıcı aynı şeyi bir kez bildirebilir
+    // (kurallar ikinciyi reddeder)
+    override suspend fun report(noteId: String, reason: String) =
+        sendReport("${noteId}_", mapOf("noteId" to noteId, "reason" to reason))
+
+    override suspend fun reportUser(uid: String, reason: String) =
+        sendReport("user_${uid}_", mapOf("userId" to uid, "reason" to reason))
+
+    private suspend fun sendReport(idPrefix: String, fields: Map<String, Any>): Result<Unit> = try {
         val uid = authRepository.currentUserId ?: throw IllegalStateException("Oturum yok")
-        // Kimlik "<noteId>_<uid>": aynı kullanıcı aynı anıyı bir kez bildirebilir (kurallar ikinciyi reddeder)
-        val task = fireStore.get().collection("reports").document("${noteId}_$uid").set(
-            mapOf(
-                "noteId" to noteId,
-                "reporterId" to uid,
-                "reason" to reason,
-                "createdAt" to System.currentTimeMillis()
-            )
-        )
+        val task = fireStore.get().collection("reports").document("$idPrefix$uid")
+            .set(fields + mapOf("reporterId" to uid, "createdAt" to System.currentTimeMillis()))
         withTimeout(WRITE_TIMEOUT_MS) { task.await() }
         Result.success(Unit)
     } catch (e: TimeoutCancellationException) {

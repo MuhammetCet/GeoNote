@@ -60,6 +60,10 @@ abstract class BindingModule {
 
     @Singleton
     @Binds
+    abstract fun bindModerationRepository(impl: com.example.geonote.data.repository.ModerationRepositoryImpl) : com.example.geonote.data.repository.ModerationRepository
+
+    @Singleton
+    @Binds
     abstract fun bindMapSettings(impl: MapSettingsRepositoryImpl) : MapSettingsRepository
 
     @Singleton

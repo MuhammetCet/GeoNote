@@ -446,4 +446,12 @@ class PublicNoteViewModelTest {
         discover.noteResult = Result.success(note.copy(isPublic = false))
         assertEquals(null, vm().shareRequest())
     }
+
+    @Test
+    fun reportAuthor_reportsTheOwner() = runTest(UnconfinedTestDispatcher()) {
+        val vm = vm()
+        val owner = (vm.state.value as PublicNoteState.Loaded).note.ownerId
+        vm.reportAuthor("Spam")
+        assertEquals(listOf(owner to "Spam"), discover.userReports)
+    }
 }

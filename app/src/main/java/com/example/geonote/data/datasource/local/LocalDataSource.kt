@@ -26,6 +26,7 @@ interface LocalDataSource {
 
     // Yalnız telefonda bekleyen değişikliği olmayan (senkron) anıyı günceller/siler; etkilenen satır sayısı
     suspend fun updateIfSynced(note: NoteEntity): Int
+    suspend fun setReview(id: String, review: String)
     suspend fun deleteIfSynced(id: String): Int
 
     suspend fun deleteAllNotes()

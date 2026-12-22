@@ -13,5 +13,7 @@ data class UserProfile(
     // Profil fotoğrafı: 256x256 JPEG, Base64 metin (boşsa baş harf gösterilir)
     val photo: String = "",
     // Sosyal medya hesapları herkese açık mı (belgede yoksa açık sayılır)
-    val socialsPublic: Boolean = true
+    val socialsPublic: Boolean = true,
+    // Kullanıcı adı incelemesi: "" ya da "approved" = sorun yok, "pending", "rejected"
+    val nameStatus: String = ""
 )

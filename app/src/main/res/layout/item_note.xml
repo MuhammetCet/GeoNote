@@ -54,6 +54,15 @@
                         android:layout_height="20dp"
                         android:contentDescription="@{noteObejct.isPublic ? `Herkese açık` : `Sadece ben`}"
                         android:src="@{noteObejct.isPublic ? @drawable/ic_public : @drawable/ic_lock}" />
+
+                    <TextView
+                        android:id="@+id/txtReview"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:textColor="@color/soluk"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
 

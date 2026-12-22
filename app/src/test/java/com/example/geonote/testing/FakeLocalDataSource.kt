@@ -50,6 +50,9 @@ class FakeLocalDataSource : LocalDataSource {
         if (getNoteById(note.id)?.isSynced != true) return 0
         insertNote(note.copy(isSynced = true)); return 1
     }
+    override suspend fun setReview(id: String, review: String) {
+        notes.value = notes.value.map { if (it.id == id) it.copy(review = review) else it }
+    }
     override suspend fun deleteIfSynced(id: String): Int {
         val old = getNoteById(id)?.takeIf { it.isSynced } ?: return 0
         deleteNote(old); return 1

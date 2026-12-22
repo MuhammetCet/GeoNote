@@ -8,6 +8,8 @@ import com.example.geonote.data.repository.AuthRepository
 import com.example.geonote.data.repository.BlockRepository
 import com.example.geonote.data.repository.BlockedUser
 import com.example.geonote.data.repository.DiscoverRepository
+import com.example.geonote.data.repository.DiscoverError
+import com.example.geonote.data.repository.ModerationRepository
 import com.example.geonote.data.repository.PhotoEncoder
 import com.example.geonote.data.repository.GeoNoteRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -35,7 +37,8 @@ class ProfileViewModel @Inject constructor(
     private val geoNoteRepository: GeoNoteRepository,
     private val discoverRepository: DiscoverRepository,
     private val photoEncoder: PhotoEncoder,
-    private val blocks: BlockRepository
+    private val blocks: BlockRepository,
+    private val moderation: ModerationRepository
 ) : ViewModel() {
 
     // Fotoğraf hazırlanıp yüklenirken avatarın üstünde ilerleme göstermek için
@@ -110,6 +113,7 @@ class ProfileViewModel @Inject constructor(
                     }
                     val socialsLoaded = fetched.isSuccess
                     if (!isMe) blocks.ensureLoaded()
+                    val hidesFromMe = !isMe && uid in blocks.blockedBy.value
                     // Eski users.instagram alanı yedek; başkasına yalnızca herkese açıksa gösterilir
                     val visible = isMe || profile.socialsPublic
                     val socials = if (!visible) null else {
@@ -124,10 +128,10 @@ class ProfileViewModel @Inject constructor(
                         isMe = isMe,
                         isBlocked = !isMe && blocks.blocked.value.any { it.uid == uid },
                         isVerified = isMe && authRepository.isEmailVerified,
-                        publicNotes = publicNotes,
+                        publicNotes = if (hidesFromMe) emptyList() else publicNotes,
                         stats = ProfileStats(
                             notes = if (isMe) geoNoteRepository.getAllNotes().first().size else null,
-                            publicNotes = publicNotes.size,
+                            publicNotes = if (hidesFromMe) 0 else publicNotes.size,
                             helpfulReceived = publicNotes.sumOf { it.helpfulCount }
                         )
                     )
@@ -156,6 +160,42 @@ class ProfileViewModel @Inject constructor(
             blocks.unblock(user.uid)
                 .onSuccess { _message.tryEmit("${user.name} için engel kaldırıldı.") }
                 .onFailure { _message.tryEmit(GENERIC_ERROR) }
+        }
+    }
+
+    // Yönetim düğmesi: null = yönetici değil, sayı = bekleyen iş
+    private val _moderationCount = MutableStateFlow<Int?>(null)
+    val moderationCount: StateFlow<Int?> = _moderationCount.asStateFlow()
+
+    fun refreshModeration() {
+        viewModelScope.launch {
+            _moderationCount.value =
+                if (moderation.isAdmin()) moderation.queue().getOrNull()?.size ?: 0 else null
+        }
+    }
+
+    private var reportInFlight = false
+
+    fun reportUser(reason: String) {
+        val current = _state.value as? ProfileState.Loaded ?: return
+        if (current.isMe || reportInFlight) return
+        if (!authRepository.isEmailVerified) {
+            _message.tryEmit("Bunun için önce e-postanı doğrula (Profil sekmesi).")
+            return
+        }
+        reportInFlight = true
+        viewModelScope.launch {
+            try {
+                val error = discoverRepository.reportUser(current.profile.uid, reason).exceptionOrNull()
+                _message.tryEmit(when (error) {
+                    null -> "Şikayetin alındı, teşekkürler."
+                    is DiscoverError.AlreadyReported -> "Bu kişiyi zaten bildirdin."
+                    is DiscoverError.Queued -> "Bağlantı yok; bağlanınca gönderilecek."
+                    else -> "Şikayet gönderilemedi, tekrar dene."
+                })
+            } finally {
+                reportInFlight = false
+            }
         }
     }
 
