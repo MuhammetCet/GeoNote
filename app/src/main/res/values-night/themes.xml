@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Karanlık temada Material'in mor-gri kap tonları yerine lacivert yüzeyler
+         (iletişim kutuları, menüler, tarih seçici, alt sayfalar) -->
+    <style name="Theme.GeoNote" parent="Base.Theme.GeoNote">
+        <item name="colorSurfaceContainerLowest">@color/kum</item>
+        <item name="colorSurfaceContainerLow">@color/yuzey</item>
+        <item name="colorSurfaceContainerHigh">@color/yuzey</item>
+        <item name="colorSurfaceContainerHighest">@color/sekme_secili</item>
+        <item name="colorSurfaceVariant">@color/sekme_secili</item>
+        <item name="colorPrimaryContainer">@color/okyanus_dolgu</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSecondaryContainer">@color/sekme_secili</item>
+        <item name="colorOnSecondaryContainer">@color/murekkep</item>
+        <item name="colorOutlineVariant">@color/cizgi</item>
+        <item name="android:navigationBarColor">@color/kum</item>
+    </style>
+</resources>

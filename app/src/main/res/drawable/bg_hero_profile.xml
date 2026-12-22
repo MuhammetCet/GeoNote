@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Üst kenar toolbar/durum çubuğu zemini (okyanus_koyu) ile aynı renkte başlar: dikişsiz -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/okyanus_dolgu"
+        android:endColor="@color/gunbatimi"
+        android:startColor="@color/okyanus_koyu" />
+</shape>

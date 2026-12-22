@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="300dp"
+    android:viewportWidth="360"
+    android:viewportHeight="300">
+    <!-- Noktalı rota; dash desteklenmediği için yuvarlak uçlu nokta dizisi -->
+    <path
+        android:pathData="M20.0,230.0 l0.1,0 M27.5,217.9 l0.1,0 M34.9,207.2 l0.1,0 M42.2,197.7 l0.1,0 M49.5,189.3 l0.1,0 M56.7,182.1 l0.1,0 M63.9,175.9 l0.1,0 M71.1,170.7 l0.1,0 M78.2,166.3 l0.1,0 M85.4,162.8 l0.1,0 M92.5,160.0 l0.1,0 M99.6,157.9 l0.1,0 M106.8,156.4 l0.1,0 M113.9,155.4 l0.1,0 M121.1,154.9 l0.1,0 M128.3,154.8 l0.1,0 M135.5,155.0 l0.1,0 M142.8,155.4 l0.1,0 M150.1,156.0 l0.1,0 M157.5,156.7 l0.1,0 M165.0,157.5 l0.1,0 M172.5,158.2 l0.1,0 M180.2,158.8 l0.1,0 M187.9,159.3 l0.1,0 M195.7,159.4 l0.1,0 M203.6,159.3 l0.1,0 M211.6,158.8 l0.1,0 M219.8,157.8 l0.1,0 M228.0,156.2 l0.1,0 M236.4,154.1 l0.1,0 M245.0,151.2 l0.1,0 M253.7,147.7 l0.1,0 M262.6,143.3 l0.1,0 M271.6,138.0 l0.1,0 M280.8,131.7 l0.1,0 M290.2,124.5 l0.1,0 M299.7,116.1 l0.1,0 M309.5,106.5 l0.1,0 M319.4,95.7 l0.1,0 M329.6,83.5 l0.1,0 M340.0,70.0 l0.1,0 "
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+</vector>

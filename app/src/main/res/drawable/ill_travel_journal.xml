@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Günlüğüm boş alan görseli: açık anı defteri, polaroidler, noktalı rota, pin, pusula, kâğıt uçak -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="260dp"
+    android:viewportWidth="320"
+    android:viewportHeight="260">
+
+    <!-- Yumuşak zemin lekesi -->
+    <path
+        android:fillColor="@color/okyanus_dolgu"
+        android:fillAlpha="0.08"
+        android:pathData="M40,60C40,30 80,18 160,18C250,18 292,40 292,92C292,150 302,212 230,232C160,252 58,242 38,200C24,170 40,110 40,60Z" />
+
+    <!-- Defter gölgesi -->
+    <path
+        android:fillColor="@color/cizim_murekkep"
+        android:fillAlpha="0.06"
+        android:pathData="M72,212L160,222L250,212L250,218L160,228L72,218Z" />
+
+    <!-- Sol sayfa -->
+    <path
+        android:fillColor="@color/kagit"
+        android:strokeColor="@color/cizgi"
+        android:strokeWidth="2"
+        android:pathData="M70,70L160,80L160,215L70,205Z" />
+    <!-- Sağ sayfa -->
+    <path
+        android:fillColor="@color/kagit"
+        android:strokeColor="@color/cizgi"
+        android:strokeWidth="2"
+        android:pathData="M160,80L250,70L250,205L160,215Z" />
+    <!-- Sırt -->
+    <path
+        android:strokeColor="@color/cizgi"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M160,80L160,215" />
+
+    <!-- Sol sayfadaki yazı çizgileri -->
+    <path
+        android:strokeColor="@color/soluk"
+        android:strokeAlpha="0.3"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M84,100L146,107M84,118L146,125M84,136L140,142" />
+
+    <!-- Sağ sayfadaki polaroid: dağlar ve güneş -->
+    <group
+        android:pivotX="204"
+        android:pivotY="123"
+        android:rotation="6">
+        <path
+            android:fillColor="@color/kagit"
+            android:strokeColor="@color/cizgi"
+            android:strokeWidth="1.5"
+            android:pathData="M178,92h52v64h-52z" />
+        <path
+            android:fillColor="@color/okyanus_dolgu"
+            android:fillAlpha="0.85"
+            android:pathData="M183,97h42v42h-42z" />
+        <path
+            android:fillColor="@color/gunbatimi"
+            android:pathData="M215,108m-5,0a5,5 0,1 0,10 0a5,5 0,1 0,-10 0" />
+        <path
+            android:fillColor="@color/orman"
+            android:pathData="M183,139L196,119L205,131L213,121L225,139Z" />
+    </group>
+
+    <!-- Sol alttaki polaroid: deniz dalgaları -->
+    <group
+        android:pivotX="80"
+        android:pivotY="178"
+        android:rotation="-8">
+        <path
+            android:fillColor="@color/kagit"
+            android:strokeColor="@color/cizgi"
+            android:strokeWidth="1.5"
+            android:pathData="M58,152h46v54h-46z" />
+        <path
+            android:fillColor="@color/gunbatimi"
+            android:fillAlpha="0.85"
+            android:pathData="M62,156h38v36h-38z" />
+        <path
+            android:strokeColor="@color/kagit"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M64,180q6,-4 12,0t12,0t10,0M64,187q6,-4 12,0t12,0t10,0" />
+    </group>
+
+    <!-- Noktalı rota -->
+    <path
+        android:fillColor="@color/gunbatimi"
+        android:fillAlpha="0.9"
+        android:pathData="M58,46m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M72,38m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M87,33m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M102,32m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M117,35m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M132,39m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M147,42m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M162,42m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M177,39m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M192,34m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M207,30m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M222,28m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M237,29m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0M251,33m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+
+    <!-- Konum pini -->
+    <path
+        android:fillColor="@color/gunbatimi"
+        android:pathData="M270,20c-6.6,0 -12,5.4 -12,12c0,9 12,21 12,21s12,-12 12,-21c0,-6.6 -5.4,-12 -12,-12z" />
+    <path
+        android:fillColor="@color/kagit"
+        android:pathData="M270,32m-4.5,0a4.5,4.5 0,1 0,9 0a4.5,4.5 0,1 0,-9 0" />
+
+    <!-- Kâğıt uçak -->
+    <path
+        android:fillColor="@color/kagit"
+        android:strokeColor="@color/okyanus_dolgu"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M24,60L58,44L42,70L39,60Z" />
+
+    <!-- Pusula -->
+    <path
+        android:fillColor="@color/kagit"
+        android:strokeColor="@color/okyanus_dolgu"
+        android:strokeWidth="2"
+        android:pathData="M268,212m-17,0a17,17 0,1 0,34 0a17,17 0,1 0,-34 0" />
+    <path
+        android:fillColor="@color/gunbatimi"
+        android:pathData="M268,199L272,212L264,212Z" />
+    <path
+        android:fillColor="@color/okyanus_dolgu"
+        android:pathData="M268,225L272,212L264,212Z" />
+</vector>

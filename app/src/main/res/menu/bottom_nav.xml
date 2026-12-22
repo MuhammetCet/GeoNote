@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Öğe id'leri hedef (destination) id'leriyle aynı olmalı -->
+    <item
+        android:id="@+id/notesFragment"
+        android:icon="@drawable/ic_nav_diary"
+        android:title="Günlük" />
+    <item
+        android:id="@+id/discoverFragment"
+        android:icon="@drawable/ic_nav_discover"
+        android:title="Keşfet" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="Profil" />
+</menu>

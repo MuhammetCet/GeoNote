@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="200dp" android:viewportWidth="240" android:viewportHeight="200">
+    <path android:fillColor="@color/gunbatimi_14" android:pathData="M120,100m-96,0a96,96 0,1 0,192 0a96,96 0,1 0,-192 0" />
+    <!-- Arkadaki ve öndeki anı kartı -->
+    <path android:fillColor="@color/kagit" android:strokeColor="@color/cizgi" android:strokeWidth="2"
+        android:pathData="M70,44 L160,32 Q170,31 171,41 L180,128 Z" />
+    <path android:fillColor="@color/kagit" android:strokeColor="@color/cizgi" android:strokeWidth="2"
+        android:pathData="M58,62 L154,62 Q166,62 166,74 L166,158 Q166,170 154,170 L58,170 Q46,170 46,158 L46,74 Q46,62 58,62 Z" />
+    <path android:fillColor="@color/okyanus_dolgu" android:pathData="M58,74 L154,74 L154,120 L58,120 Z" />
+    <path android:fillColor="@color/gunbatimi" android:pathData="M134,86m-7,0a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
+    <path android:fillColor="@color/orman" android:pathData="M58,120 L84,94 L102,110 L116,100 L140,120 Z" />
+    <path android:strokeColor="@color/cizim_murekkep" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M60,138 L128,138" />
+    <path android:strokeColor="@color/soluk" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M60,153 L106,153" />
+    <!-- Kâğıt uçak ve izi -->
+    <path android:strokeColor="@color/okyanus" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M172,98 L176,90 M181,81 L185,73" />
+    <path android:fillColor="@color/gunbatimi" android:pathData="M218,30 L176,46 L192,54 L196,70 Z" />
+    <path android:fillColor="@color/gunbatimi_dolgu" android:pathData="M218,30 L192,54 L196,70 Z" />
+</vector>

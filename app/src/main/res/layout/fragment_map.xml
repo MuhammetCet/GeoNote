@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.example.geonote.ui.notes.MapFragment">
+
+    <!-- Google Maps (MapFragment içinde R.id.mapFragment ile bulunuyor) -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/mapFragment"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Ortadaki işaretçi: ucu haritanın görsel merkezinde (yeni anının yazılacağı nokta) -->
+    <FrameLayout
+        android:id="@+id/crosshair"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center"
+        android:clipChildren="false"
+        android:importantForAccessibility="no">
+
+        <View
+            android:layout_width="14dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_map_pin_shadow" />
+
+        <ImageView
+            android:id="@+id/crosshairPin"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_place"
+            android:translationY="-17dp"
+            app:tint="@color/gunbatimi" />
+    </FrameLayout>
+
+    <!-- Yüzen başlık kartı -->
+    <LinearLayout
+        android:id="@+id/headerCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_map_header"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <ImageButton
+            android:id="@+id/buttonBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_map_back"
+            android:contentDescription="Geri"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/murekkep" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nunito_extrabold"
+                android:text="Anı haritam"
+                android:textColor="@color/murekkep"
+                android:textSize="20sp"
+                app:fontFamily="@font/nunito_extrabold" />
+
+            <TextView
+                android:id="@+id/textCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Henüz konumlu anın yok"
+                android:textColor="@color/soluk"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <FrameLayout
+        android:id="@+id/buttonMapType"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_map_type_thumb"
+        android:clickable="true"
+        android:contentDescription="Harita türü: Uydu/Harita"
+        android:elevation="4dp"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/imgMapTypePreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="2dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_preview_satellite" />
+
+        <TextView
+            android:id="@+id/txtMapTypeLabel"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layout_gravity="bottom"
+            android:layout_margin="2dp"
+            android:background="@drawable/bg_thumb_label_scrim"
+            android:gravity="center|bottom"
+            android:paddingBottom="2dp"
+            android:text="Uydu"
+            android:textColor="#FFFFFF"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+    </LinearLayout>
+
+    <!-- Alt bölüm: ipucu + eylem düğmesi -->
+    <LinearLayout
+        android:id="@+id/bottomArea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="24dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_map_hint"
+            android:elevation="2dp"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp"
+            android:text="Haritayı kaydır, işaretçiyi anı yazmak istediğin yere getir"
+            android:textColor="@color/soluk"
+            android:textSize="13sp" />
+
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            android:id="@+id/fabWriteHere"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/gunbatimi_dolgu"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Buraya anı yaz"
+            android:textColor="@android:color/white"
+            app:fontFamily="@font/nunito_bold"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@android:color/white" />
+    </LinearLayout>
+
+</FrameLayout>

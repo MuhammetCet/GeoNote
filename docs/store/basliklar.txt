@@ -1,0 +1,6 @@
+1-gunluk|Anını yaz|Gezdiğin yerleri fotoğrafıyla sakla
+2-harita|Haritada gör|Bütün anıların tek haritada
+3-kesfet|Yeni yerler keşfet|Başkalarının önerdiği yerlere göz at
+4-ani|Hikâyeni paylaş|Anını arkadaşlarına tek dokunuşla gönder
+5-profil|Gezgin profilin|İlgi alanların ve herkese açık anıların
+6-karanlik|Karanlık mod|Gece gözünü yormayan görünüm

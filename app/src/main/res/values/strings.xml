@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">GeoNote</string>
+
+    <!-- İlk açılış tanıtımı -->
+    <string name="intro_write_title">Anını yaz</string>
+    <string name="intro_write_body">Gittiğin yerde hissettiklerini birkaç satırla sakla.</string>
+    <string name="intro_map_title">Haritada gör</string>
+    <string name="intro_map_body">Her anın, yaşandığı yerde bir iğne olarak durur.</string>
+    <string name="intro_share_title">Keşfet\'te paylaş</string>
+    <string name="intro_share_body">İstediğin anıyı herkese aç, başkalarının yerlerini keşfet.</string>
+    <string name="intro_skip">Atla</string>
+    <string name="intro_next">İleri</string>
+    <string name="intro_start">Başla</string>
+    <string name="intro_page_of">Sayfa %1$d / %2$d</string>
+
+    <!-- Gizlilik -->
+    <string name="privacy_policy" translatable="false">Gizlilik politikası</string>
+    <string name="privacy_accept">Kayıt olarak <annotation link="terms">Kullanım koşulları</annotation>\'nı ve <annotation link="privacy">Gizlilik politikası</annotation>\'nı kabul edersin.</string>
+    <string name="terms_of_use" translatable="false">Kullanım koşulları</string>
+    <string name="terms_url" translatable="false">https://muhammetcet.github.io/GeoNote/kosullar.html</string>
+    <string name="privacy_policy_url" translatable="false">https://muhammetcet.github.io/GeoNote/gizlilik.html</string>
+    <string name="block_explanation">Anılarını Keşfet\'te görmezsin. Engellediğin kişiye haber verilmez; o, herkese açık anılarını görmeye devam edebilir. Engeli Profili Düzenle bölümünden kaldırabilirsin.</string>
+    <string name="profile_no_public">Henüz herkese açık anı yok.</string>
+</resources>

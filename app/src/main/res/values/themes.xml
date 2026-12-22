@@ -1,0 +1,42 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Seyahat teması: açık/karanlık sistem ayarını izler (renkler values ve values-night) -->
+    <style name="Base.Theme.GeoNote" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/okyanus</item>
+        <item name="colorOnPrimary">@color/birincil_ustu</item>
+        <item name="colorSecondary">@color/gunbatimi</item>
+        <item name="colorTertiary">@color/orman</item>
+        <item name="android:colorBackground">@color/kum</item>
+        <item name="colorSurface">@color/kum</item>
+        <item name="colorSurfaceContainer">@color/kum</item>
+        <item name="colorOnSurface">@color/murekkep</item>
+        <item name="colorOnSurfaceVariant">@color/soluk</item>
+        <item name="colorOutline">@color/cizgi</item>
+        <item name="android:statusBarColor">@color/kum</item>
+        <item name="android:windowLightStatusBar">@bool/acik_durum_cubugu</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.GeoNote.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.GeoNote.Large</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textColorPrimary">@color/murekkep</item>
+        <item name="android:textColorSecondary">@color/soluk</item>
+    </style>
+
+    <style name="ShapeAppearance.GeoNote.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.GeoNote.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Theme.GeoNote" parent="Base.Theme.GeoNote" />
+
+    <!-- Açılış ekranı: okyanus zemin + yeni simge; yüklenince Theme.GeoNote'a geçer -->
+    <style name="Theme.GeoNote.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/acilis_zemin</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.GeoNote</item>
+    </style>
+</resources>

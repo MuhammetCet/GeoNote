@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="200dp" android:viewportWidth="240" android:viewportHeight="200">
+    <path android:fillColor="@color/okyanus_08" android:pathData="M120,100m-96,0a96,96 0,1 0,192 0a96,96 0,1 0,-192 0" />
+    <!-- Katlı harita -->
+    <path android:fillColor="@color/harita_kara" android:strokeColor="@color/cizgi" android:strokeWidth="2"
+        android:pathData="M36,58 L92,44 L148,58 L204,44 L204,150 L148,164 L92,150 L36,164 Z" />
+    <path android:fillColor="@color/harita_su" android:pathData="M92,116 C112,104 128,132 148,120 L148,164 L92,150 Z" />
+    <path android:strokeColor="@color/cizgi" android:strokeWidth="2" android:pathData="M92,44 L92,150 M148,58 L148,164" />
+    <!-- Rota -->
+    <path android:strokeColor="@color/gunbatimi" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M58,138 L64,130 M72,121 L80,116 M92,111 L102,108 M113,102 L121,96 M132,91 L142,90 M154,88 L162,84" />
+    <path android:fillColor="@color/orman" android:pathData="M56,142m-7,0a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
+    <!-- Konum iğnesi -->
+    <path android:fillColor="@color/okyanus_dolgu" android:fillType="evenOdd"
+        android:pathData="M172,24 C157,24 146,35 146,50 C146,68 172,90 172,90 C172,90 198,68 198,50 C198,35 187,24 172,24 Z M172,40 a10,10 0 1,0 0.01,0 Z" />
+</vector>

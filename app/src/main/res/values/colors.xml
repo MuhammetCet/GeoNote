@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Seyahat teması paleti -->
+    <color name="okyanus">#0E7490</color>
+    <color name="okyanus_koyu">#0B4F63</color>
+    <color name="gunbatimi_koyu">#B9461F</color>
+    <color name="gunbatimi">#F4845F</color>
+    <color name="kum">#F7F3EC</color>
+    <color name="yuzey">#FFFFFF</color>
+    <color name="murekkep">#13293D</color>
+    <color name="soluk">#5F6E85</color>
+    <color name="cizgi">#E7DFD3</color>
+    <color name="orman">#2F855A</color>
+
+    <!-- Saydam tonlar -->
+    <color name="okyanus_08">#140E7490</color>
+    <color name="okyanus_10">#1A0E7490</color>
+    <color name="okyanus_35">#590E7490</color>
+    <color name="yesil_08">#142F855A</color>
+    <color name="orman_12">#1F2F855A</color>
+    <color name="soluk_12">#1F64748B</color>
+    <color name="soluk_30">#4D64748B</color>
+    <color name="gunbatimi_14">#24F4845F</color>
+    <color name="gunbatimi_18">#2EF4845F</color>
+    <color name="yuzey_22">#38FFFFFF</color>
+    <color name="yuzey_92">#EBFFFFFF</color>
+    <color name="soluk_70">#B364748B</color>
+    <color name="murekkep_85">#D913293D</color>
+    <color name="beyaz_85">#D9FFFFFF</color>
+    <color name="beyaz_45">#73FFFFFF</color>
+    <color name="harita_su">#9ED6E0</color>
+    <color name="harita_kara">#EAF4F4</color>
+    <!-- Çıkış gibi geri alınması zor işlemler için uyarı kırmızısı -->
+    <color name="kirmizi">#DC2626</color>
+    <color name="kirmizi_12">#1FDC2626</color>
+
+    <!-- Beyaz yazı/simge ALTINDA dolgu olarak kullanılan tonlar (karanlık temada da koyu kalır).
+         Aynı adlı "metin" rengi karanlık temada açıldığı için ayrıldı -->
+    <color name="okyanus_dolgu">#0E7490</color>
+    <color name="gunbatimi_dolgu">#B9461F</color>
+    <color name="orman_dolgu">#2F855A</color>
+    <!-- colorPrimary üstüne yazılan renk -->
+    <color name="birincil_ustu">#FFFFFF</color>
+    <color name="kirmizi_koyu">#B3261E</color>
+    <color name="avatar_zemin">#FCE3DA</color>
+    <color name="sekme_secili">#FFFFFF</color>
+    <color name="acilis_zemin">#0E7490</color>
+    <!-- Çizimlerdeki kâğıt ve mürekkep (karanlık temada parlamasın) -->
+    <color name="kagit">#FFFFFF</color>
+    <color name="cizim_murekkep">#13293D</color>
+</resources>

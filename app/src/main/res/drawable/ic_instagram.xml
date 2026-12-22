@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instagram logosu: renk geçişli yuvarlak kare + beyaz kamera çizgisi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:pathData="M6,0h12a6,6 0,0 1,6 6v12a6,6 0,0 1,-6 6h-12a6,6 0,0 1,-6 -6v-12a6,6 0,0 1,6 -6z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="2"
+                android:startY="24"
+                android:endX="22"
+                android:endY="0">
+                <item android:color="#FFFEDA75" android:offset="0" />
+                <item android:color="#FFFA7E1E" android:offset="0.25" />
+                <item android:color="#FFD62976" android:offset="0.5" />
+                <item android:color="#FF962FBF" android:offset="0.75" />
+                <item android:color="#FF4F5BD5" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:pathData="M9.5,5.2h5a4.3,4.3 0,0 1,4.3 4.3v5a4.3,4.3 0,0 1,-4.3 4.3h-5a4.3,4.3 0,0 1,-4.3 -4.3v-5a4.3,4.3 0,0 1,4.3 -4.3z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:pathData="M12,12m-3.3,0a3.3,3.3 0,1 0,6.6 0a3.3,3.3 0,1 0,-6.6 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16.1,7.9m-1.05,0a1.05,1.05 0,1 0,2.1 0a1.05,1.05 0,1 0,-2.1 0" />
+</vector>

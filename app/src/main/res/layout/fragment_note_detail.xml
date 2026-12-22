@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kum">
+
+<!-- Klavye açılınca içerik kayar; açıklama kutusu en az 260dp kalır, kaydet düğmesi kayan alanın dışında -->
+<androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Üst Sağ Silme Butonu (Varsayılan olarak gizli) -->
+    <ImageButton
+        android:id="@+id/btnDelete"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Anıyı sil"
+        android:src="@android:drawable/ic_menu_delete"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/soluk_70"
+        tools:visibility="visible" />
+
+    <!-- Not Başlığı: beyaz yuvarlak kutu -->
+    <EditText
+        android:id="@+id/noteTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_box_white"
+        android:hint="Başlık"
+        android:fontFamily="@font/nunito_bold"
+        app:fontFamily="@font/nunito_bold"
+        android:inputType="textCapSentences"
+        android:maxLength="200"
+        android:maxLines="2"
+        android:padding="14dp"
+        android:textColor="@color/murekkep"
+        android:textColorHint="@color/soluk_70"
+        android:textSize="22sp"
+        app:layout_constraintEnd_toStartOf="@id/btnDelete"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Notun konum bilgisi -->
+    <TextView
+        android:id="@+id/txtNoteLocation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_box_okyanus"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:padding="14dp"
+        android:textColor="@color/okyanus"
+        android:lineSpacingExtra="2dp"
+        android:textSize="15sp"
+        app:drawableStartCompat="@drawable/ic_place"
+        app:drawableTint="@color/okyanus"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/noteTitle"
+        tools:text="Konum: 41.01530, 28.97950" />
+
+    <!-- Konumu değiştir / yer ara -->
+    <TextView
+        android:id="@+id/btnChangePlace"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/nunito_bold"
+        android:minHeight="40dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:text="🔎 Konumu değiştir / yer ara"
+        android:textColor="@color/okyanus"
+        android:textSize="14sp"
+        app:fontFamily="@font/nunito_bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtNoteLocation" />
+
+    <!-- Konumun küçük harita önizlemesi (lite mod; konum yoksa gizli) -->
+    <FrameLayout
+        android:id="@+id/miniMapContainer"
+        android:layout_width="0dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_box_okyanus"
+        android:clipToOutline="true"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnChangePlace"
+        tools:visibility="visible">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/miniMapFragment"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:liteMode="true" />
+    </FrameLayout>
+
+    <!-- Kapak fotoğrafı (isteğe bağlı) -->
+    <FrameLayout
+        android:id="@+id/photoArea"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/miniMapContainer">
+
+        <TextView
+            android:id="@+id/btnAddPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_photo_empty"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/nunito_bold"
+            android:gravity="center"
+            android:drawablePadding="6dp"
+            android:paddingTop="20dp"
+            android:text="Fotoğraf ekle"
+            android:textColor="@color/okyanus"
+            android:textSize="15sp"
+            app:drawableTint="@color/okyanus"
+            app:drawableTopCompat="@drawable/ic_camera"
+            app:fontFamily="@font/nunito_bold" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/photoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imgCover"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_box_white"
+                android:contentDescription="Anının kapak fotoğrafı"
+                android:scaleType="centerCrop"
+                app:layout_constraintDimensionRatio="16:10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChangePhoto"
+                style="@style/Widget.GeoNote.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="4dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="48dp"
+                android:contentDescription="Fotoğrafı değiştir"
+                android:text="Değiştir"
+                app:layout_constraintEnd_toStartOf="@id/btnRemovePhoto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imgCover" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRemovePhoto"
+                style="@style/Widget.GeoNote.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="48dp"
+                android:contentDescription="Fotoğrafı kaldır"
+                android:text="Kaldır"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btnChangePhoto"
+                app:layout_constraintTop_toTopOf="@id/btnChangePhoto" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ProgressBar
+            android:id="@+id/progressPhoto"
+            android:layout_width="48dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            android:contentDescription="Fotoğraf hazırlanıyor"
+            android:paddingVertical="24dp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Görünürlük kartı -->
+    <LinearLayout
+        android:id="@+id/cardPublic"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_visibility_card"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/photoArea">
+
+        <!-- Görünürlük seçimi: solda kilit ↔ dünya simgesi -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="10dp">
+
+            <ImageView
+                android:id="@+id/iconPrivate"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_lock"
+                app:tint="@color/soluk" />
+
+            <ImageView
+                android:id="@+id/iconPublic"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_public"
+                app:tint="@color/orman" />
+        </FrameLayout>
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchPublic"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Herkese açık"
+            android:textColor="@color/murekkep"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:thumbTint="@color/switch_thumb"
+            app:trackTint="@color/switch_track" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtPublicHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/soluk"
+            android:textSize="12sp"
+            tools:text="Herkese açık anılar Keşfet'te diğer üyelere görünür." />
+    </LinearLayout>
+
+    <!-- Not Açıklama / İçerik Alanı -->
+    <EditText
+        android:id="@+id/noteDescription"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_box_white"
+        android:gravity="top|start"
+        android:hint="Notunuzu buraya yazın..."
+        android:inputType="textMultiLine"
+        android:maxLength="5000"
+        android:padding="16dp"
+        android:paddingBottom="88dp"
+        android:textColor="@color/murekkep"
+        android:textColorHint="@color/soluk_70"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_min="260dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardPublic" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
+
+    <!-- Kaydetme FAB (Sağ Alt Buton) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabSaveNote"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="Anıyı kaydet"
+        android:src="@android:drawable/ic_menu_save"
+        app:backgroundTint="@color/gunbatimi_dolgu"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.GeoNote.Fab"
+        app:tint="@color/white" />
+
+</FrameLayout>

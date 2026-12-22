@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil kahramanı: sakin seyahat çizimi (güneş, dağlar, şehir, noktalı rota, uçak, bulutlar) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+    <!-- Bulutlar -->
+    <path android:fillColor="#4DFFFFFF"
+        android:pathData="M40,52h46a8,8 0,0 0,0 -16a12,12 0,0 0,-22 -3a10,10 0,0 0,-24 4a7.5,7.5 0,0 0,0 15z" />
+    <path android:fillColor="#4DFFFFFF"
+        android:pathData="M214,34h34a6,6 0,0 0,0 -12a9,9 0,0 0,-16 -2a7.5,7.5 0,0 0,-18 3a5.5,5.5 0,0 0,0 11z" />
+    <path android:fillColor="#4DFFFFFF"
+        android:pathData="M262,74h30a5,5 0,0 0,0 -10a8,8 0,0 0,-14 -2a6.5,6.5 0,0 0,-16 3a4.5,4.5 0,0 0,0 9z" />
+    <!-- Güneş + hale -->
+    <path android:fillColor="#40FFFFFF"
+        android:pathData="M300,116m-34,0a34,34 0,1 0,68 0a34,34 0,1 0,-68 0" />
+    <path android:fillColor="#F4845F"
+        android:pathData="M300,116m-20,0a20,20 0,1 0,40 0a20,20 0,1 0,-40 0" />
+    <!-- Arka dağ (%35) -->
+    <path android:fillColor="#590B4F63"
+        android:pathData="M0,180V128L40,98L72,122L116,82L166,128L210,100L262,140L300,120L360,150V180z" />
+    <!-- Ön dağ (%55) -->
+    <path android:fillColor="#8C0B4F63"
+        android:pathData="M0,180V150L34,126L70,152L108,130L146,160L196,140L240,162L286,142L324,160L360,148V180z" />
+    <!-- Şehir silüeti: kule + kubbeler (%45) -->
+    <path android:fillColor="#730B4F63"
+        android:pathData="M18,180V146h8V132h3V120h2V132h3V146h6V180z" />
+    <path android:fillColor="#730B4F63"
+        android:pathData="M46,180V150a10,10 0,0 1,20 0V180z" />
+    <path android:fillColor="#730B4F63"
+        android:pathData="M68,180V158a7,7 0,0 1,14 0V180z" />
+    <path android:fillColor="#730B4F63"
+        android:pathData="M84,180V150h10V180z" />
+    <path android:fillColor="#730B4F63"
+        android:pathData="M264,180V160h8V150h3V160h8V180z" />
+    <!-- Noktalı rota -->
+    <path android:fillColor="#B3FFFFFF" android:pathData="M96,128m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M110,118m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M126,110m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M144,105m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M162,102m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M180,102m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M198,104m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M215,100m-2.2,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" />
+    <!-- Hedef iğnesi -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M236,98c-5,-6 -9,-9.5 -9,-14a9,9 0,0 1,18 0c0,4.5 -4,8 -9,14z" />
+    <path android:fillColor="#F4845F"
+        android:pathData="M236,84m-3.4,0a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0" />
+    <!-- Kâğıt uçak (%85) -->
+    <path android:fillColor="#D9FFFFFF"
+        android:pathData="M96,62L142,40L124,84L116,66z" />
+    <path android:fillColor="#B3FFFFFF"
+        android:pathData="M116,66L142,40L121,73z" />
+</vector>

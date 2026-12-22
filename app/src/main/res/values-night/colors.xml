@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Karanlık tema: values/colors.xml ile AYNI adlar, derin lacivert yüzeyler. Burada olmayan renk açık temadakidir -->
+<resources>
+    <color name="okyanus">#5CC8DE</color>
+    <color name="gunbatimi_koyu">#FF9A74</color>
+    <color name="kum">#0F1B26</color>
+    <color name="yuzey">#182836</color>
+    <color name="murekkep">#E8EEF4</color>
+    <color name="soluk">#9FB1C2</color>
+    <color name="cizgi">#2C4052</color>
+    <color name="orman">#6FCF97</color>
+
+    <color name="okyanus_08">#1A5CC8DE</color>
+    <color name="okyanus_10">#245CC8DE</color>
+    <color name="okyanus_35">#665CC8DE</color>
+    <color name="yesil_08">#1A6FCF97</color>
+    <color name="orman_12">#296FCF97</color>
+    <color name="soluk_12">#299FB1C2</color>
+    <color name="soluk_30">#4D9FB1C2</color>
+    <color name="gunbatimi_14">#2EF4845F</color>
+    <color name="gunbatimi_18">#38F4845F</color>
+    <color name="yuzey_92">#EB182836</color>
+    <color name="soluk_70">#CC9FB1C2</color>
+    <color name="murekkep_85">#D9E8EEF4</color>
+    <color name="harita_su">#12303F</color>
+    <color name="harita_kara">#1B2E3C</color>
+    <color name="kirmizi">#FF8A80</color>
+    <color name="kirmizi_12">#29FF8A80</color>
+
+    <color name="birincil_ustu">#06222B</color>
+    <color name="kirmizi_koyu">#FF8A80</color>
+    <color name="avatar_zemin">#3A2E33</color>
+    <color name="sekme_secili">#2C4356</color>
+    <color name="acilis_zemin">#0F1B26</color>
+    <color name="kagit">#C3CFDA</color>
+</resources>

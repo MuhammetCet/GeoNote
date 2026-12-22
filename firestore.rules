@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function verified() { return request.auth.token.email_verified == true; }
+    function okVisibility(d) {
+      return d.visibility == 'private' || (d.visibility == 'public' && verified());
+    }
+    function myName() {
+      return get(/databases/$(db)/documents/users/$(uid())).data.displayName;
+    }
+    function notePath(noteId) {
+      return /databases/$(db)/documents/notes/$(noteId);
+    }
+    // Not belgesinin şekli: bilinen alanlar, makul uzunluklar, geçerli koordinatlar
+    function validNote(d, noteId) {
+      return d.keys().hasOnly(['id', 'title', 'description', 'latitude', 'longitude', 'timestamp',
+                               'ownerId', 'ownerName', 'visibility', 'geohash', 'helpfulCount', 'unhelpfulCount', 'thumb'])
+        // Listelerdeki küçük kapak fotoğrafı (Base64 JPEG); tam fotoğraf media/cover alt belgesinde
+        && (!('thumb' in d) || (d.thumb is string && d.thumb.size() <= 16000))
+        && d.id is string && d.id == noteId
+        && d.timestamp is int
+        // Saat kayması payı 5 dk: gelecekteki zaman damgasıyla listelerde öne geçmek engellenir
+        && d.timestamp <= request.time.toMillis() + 300000
+        && d.ownerName is string && d.ownerName.size() <= 30
+        && d.title is string && d.title.size() <= 120
+        && (d.visibility == 'private' || (d.title.size() >= 5 && d.title.size() <= 60))
+        && d.description is string && d.description.size() <= 5000
+        && d.latitude is number && d.latitude >= -90 && d.latitude <= 90
+        && d.longitude is number && d.longitude >= -180 && d.longitude <= 180
+        && d.visibility in ['private', 'public']
+        && d.geohash is string && d.geohash.size() <= 12;
+    }
+
+    // Oy belgesi: yalnızca istemcinin yazdığı alan (createdAt, milisaniye)
+    function validVote(d) {
+      return d.keys().hasOnly(['createdAt']) && d.createdAt is int;
+    }
+
+    // Profilde düzenlenebilen alanlar ve sınırları (uygulamadaki ProfileDetails ile aynı)
+    function validDetails(d) {
+      return (!('bio' in d) || (d.bio is string && d.bio.size() <= 160))
+        && (!('city' in d) || (d.city is string && d.city.size() <= 40))
+        && (!('instagram' in d) || (d.instagram is string && d.instagram.matches('^[A-Za-z0-9._]{0,30}$')))
+        && (!('interests' in d) || (d.interests is list && d.interests.size() <= 5
+          && d.interests.hasOnly(['Doğa', 'Tarih', 'Yemek', 'Deniz', 'Kamp', 'Şehir', 'Müze', 'Fotoğraf'])))
+        && (!('socialsPublic' in d) || d.socialsPublic is bool)
+        // Profil fotoğrafı: küçük JPEG'in Base64 hâli (uygulama 256x256'ya küçültür)
+        && (!('photo' in d) || (d.photo is string && d.photo.size() <= 200000));
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.keys().hasOnly(['displayName', 'createdAt', 'bio', 'city', 'interests', 'instagram', 'photo', 'socialsPublic'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.matches('^[A-Za-zÇĞİÖŞÜçğıöşü0-9 ._]{3,30}$')
+        && validDetails(request.resource.data);
+      // Sadece sahibi, sadece bu alanları değiştirebilir (görünen ad ve katılma tarihi sabit)
+      allow update: if signedIn() && uid() == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bio', 'city', 'interests', 'instagram', 'photo', 'socialsPublic'])
+        && validDetails(request.resource.data);
+      // Hesap silme: yalnızca sahibi kendi profilini silebilir
+      allow delete: if signedIn() && uid() == userId;
+    }
+
+    // Sosyal medya hesapları: sahibi her zaman okur; başkaları yalnızca users.socialsPublic açıksa (varsayılan açık)
+    match /users/{userId}/social/{docId} {
+      allow read: if signedIn() && (uid() == userId
+        || get(/databases/$(db)/documents/users/$(userId)).data.get('socialsPublic', true) == true);
+      allow write: if signedIn() && uid() == userId && docId == 'links'
+        && request.resource.data.keys().hasOnly(['instagram', 'x', 'tiktok', 'facebook'])
+        && request.resource.data.instagram is string && request.resource.data.instagram.matches('^[A-Za-z0-9._]{0,30}$')
+        && request.resource.data.x is string && request.resource.data.x.matches('^[A-Za-z0-9_]{0,15}$')
+        && request.resource.data.tiktok is string && request.resource.data.tiktok.matches('^[A-Za-z0-9._]{0,30}$')
+        && request.resource.data.facebook is string && request.resource.data.facebook.matches('^[A-Za-z0-9.]{0,50}$');
+      allow delete: if signedIn() && uid() == userId && docId == 'links';
+    }
+
+    // Engellenen kullanıcılar: listeyi yalnız sahibi görür ve değiştirir; kendini engelleyemez
+    match /users/{userId}/blocked/{blockedId} {
+      allow read, delete: if signedIn() && uid() == userId;
+      allow create, update: if signedIn() && uid() == userId
+        && blockedId != userId && blockedId.size() <= 128
+        && request.resource.data.keys().hasOnly(['name', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30
+        && request.resource.data.createdAt is int;
+    }
+
+    match /notes/{noteId} {
+      allow read: if signedIn()
+        && (resource.data.ownerId == uid() || resource.data.visibility == 'public');
+
+      allow create: if signedIn()
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.ownerName == myName()
+        && request.resource.data.get('helpfulCount', 0) == 0
+        && request.resource.data.get('unhelpfulCount', 0) == 0
+        && validNote(request.resource.data, noteId)
+        && okVisibility(request.resource.data);
+
+      // Sahip: helpfulCount/unhelpfulCount'a dokunmadan günceller
+      // Başkası: sadece helpfulCount veya unhelpfulCount ±1 (ilgili oy belgesiyle birlikte, batch)
+      allow update: if signedIn() && (
+        (resource.data.ownerId == uid()
+          && request.resource.data.ownerId == uid()
+          && request.resource.data.ownerName == myName()
+          && request.resource.data.get('helpfulCount', 0) == resource.data.get('helpfulCount', 0)
+          && request.resource.data.get('unhelpfulCount', 0) == resource.data.get('unhelpfulCount', 0)
+          && validNote(request.resource.data, noteId)
+          && okVisibility(request.resource.data))
+        ||
+        (resource.data.ownerId != uid()
+          && verified()
+          && resource.data.visibility == 'public'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['helpfulCount'])
+          && (
+            (request.resource.data.helpfulCount == resource.data.get('helpfulCount', 0) + 1
+              && existsAfter(/databases/$(db)/documents/notes/$(noteId)/helpful/$(uid()))
+              && !exists(/databases/$(db)/documents/notes/$(noteId)/helpful/$(uid())))
+            ||
+            (request.resource.data.helpfulCount == resource.data.get('helpfulCount', 0) - 1
+              && !existsAfter(/databases/$(db)/documents/notes/$(noteId)/helpful/$(uid()))
+              && exists(/databases/$(db)/documents/notes/$(noteId)/helpful/$(uid())))
+          ))
+        ||
+        (resource.data.ownerId != uid()
+          && verified()
+          && resource.data.visibility == 'public'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unhelpfulCount'])
+          && (
+            (request.resource.data.unhelpfulCount == resource.data.get('unhelpfulCount', 0) + 1
+              && existsAfter(/databases/$(db)/documents/notes/$(noteId)/unhelpful/$(uid()))
+              && !exists(/databases/$(db)/documents/notes/$(noteId)/unhelpful/$(uid())))
+            ||
+            (request.resource.data.unhelpfulCount == resource.data.get('unhelpfulCount', 0) - 1
+              && !existsAfter(/databases/$(db)/documents/notes/$(noteId)/unhelpful/$(uid()))
+              && exists(/databases/$(db)/documents/notes/$(noteId)/unhelpful/$(uid())))
+          ))
+      );
+
+      allow delete: if signedIn() && resource.data.ownerId == uid();
+
+      // Tam kapak fotoğrafı: sahibi ya da (not herkese açıksa) giriş yapan herkes okur
+      match /media/{docId} {
+        allow read: if signedIn() && resource != null
+          && (resource.data.ownerId == uid() || get(notePath(noteId)).data.visibility == 'public');
+        // Not ile aynı batch'te yazılabilir: sahiplik yazma sonrası nottan denetlenir
+        allow create, update: if signedIn() && docId == 'cover'
+          && request.resource.data.keys().hasOnly(['data', 'ownerId'])
+          && request.resource.data.ownerId == uid()
+          && request.resource.data.data is string && request.resource.data.data.size() <= 400000
+          && getAfter(notePath(noteId)).data.ownerId == uid();
+        // get yok: hesap silmedeki büyük batch'ler erişim çağrısı sınırına takılmaz.
+        // Belge yoksa silme zararsızdır (hiç yüklenmemiş fotoğraf batch'i düşürmesin).
+        allow delete: if signedIn() && (resource == null || resource.data.ownerId == uid());
+      }
+
+      // helpful belgesi ancak üst notun sayacı aynı batch'te ±1 değişiyorsa yazılabilir/silinebilir.
+      // Böylece "oluştur + sayacı artır, sonra belgeyi tek başına sil" döngüsüyle sayaç şişirilemez.
+      match /helpful/{userId} {
+        allow read: if signedIn() && uid() == userId;
+        allow create: if signedIn() && uid() == userId && verified()
+          && validVote(request.resource.data)
+          && get(notePath(noteId)).data.visibility == 'public'
+          && get(notePath(noteId)).data.ownerId != uid()
+          && !exists(/databases/$(db)/documents/notes/$(noteId)/unhelpful/$(uid()))
+          && getAfter(notePath(noteId)).data.helpfulCount
+             == get(notePath(noteId)).data.get('helpfulCount', 0) + 1;
+        allow delete: if signedIn() && uid() == userId
+          && getAfter(notePath(noteId)).data.helpfulCount
+             == get(notePath(noteId)).data.get('helpfulCount', 0) - 1;
+      }
+
+      // unhelpful: helpful ile aynı kurallar; ayrıca aynı kullanıcının helpful oyu varken yazılamaz
+      match /unhelpful/{userId} {
+        allow read: if signedIn() && uid() == userId;
+        allow create: if signedIn() && uid() == userId && verified()
+          && validVote(request.resource.data)
+          && get(notePath(noteId)).data.visibility == 'public'
+          && get(notePath(noteId)).data.ownerId != uid()
+          && !exists(/databases/$(db)/documents/notes/$(noteId)/helpful/$(uid()))
+          && getAfter(notePath(noteId)).data.unhelpfulCount
+             == get(notePath(noteId)).data.get('unhelpfulCount', 0) + 1;
+        allow delete: if signedIn() && uid() == userId
+          && getAfter(notePath(noteId)).data.unhelpfulCount
+             == get(notePath(noteId)).data.get('unhelpfulCount', 0) - 1;
+      }
+    }
+
+    // Şikayet belge kimliği "<noteId>_<uid>": aynı kullanıcı aynı anıyı bir kez bildirebilir
+    // (ikinci yazma güncelleme olur; yalnızca create izinli olduğu için reddedilir)
+    match /reports/{reportId} {
+      allow create: if signedIn() && verified()
+        && request.resource.data.keys().hasOnly(['noteId', 'reporterId', 'reason', 'createdAt'])
+        && request.resource.data.reporterId == uid()
+        && request.resource.data.noteId is string
+        && request.resource.data.noteId.size() <= 64
+        && reportId == request.resource.data.noteId + '_' + uid()
+        && request.resource.data.createdAt is int
+        && request.resource.data.reason in ['Uygunsuz içerik', 'Yanlış konum', 'Spam', 'Diğer'];
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoNote Gizlilik Politikası</title>
+<style>
+:root{--zemin:#F7F3EC;--yuzey:#fff;--yazi:#13293D;--soluk:#55657a;--vurgu:#0E7490;--cizgi:#E7DFD3}
+@media(prefers-color-scheme:dark){:root{--zemin:#0F1B26;--yuzey:#182836;--yazi:#E8EEF4;--soluk:#A3B3C4;--vurgu:#5CC4DB;--cizgi:#2A3D4E}}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.65 system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .25rem}h2{font-size:1.25rem;margin:2.25rem 0 .5rem}
+.tarih,.not{color:var(--soluk)}a{color:var(--vurgu)}
+.tablo{overflow-x:auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--cizgi)}
+tr:last-child td{border-bottom:0}hr{border:0;border-top:1px solid var(--cizgi);margin:3rem 0}
+</style>
+</head>
+<body><main>
+<h1>GeoNote Gizlilik Politikası</h1>
+<p class="tarih">Yürürlük tarihi: 22 Aralık 2026 · <a href="kosullar.html">Kullanım koşulları</a> · <a href="#english">English</a></p>
+<p>GeoNote, gezdiğin yerlere anı yazmanı sağlayan bir uygulamadır. Bu sayfa hangi verileri topladığımızı, neden topladığımızı ve onları nasıl silebileceğini anlatır. Verilerini satmayız ve reklam için kullanmayız.</p>
+
+<h2>Topladığımız veriler</h2>
+<div class="tablo"><table>
+<tr><th>Veri</th><th>Neden</th><th>Kim görür</th></tr>
+<tr><td>E-posta adresi ve şifre</td><td>Hesap açmak ve giriş yapmak. Şifreni Firebase Authentication işler; biz göremeyiz.</td><td>Diğer kullanıcılar görmez</td></tr>
+<tr><td>Görünen ad, profil fotoğrafı, hakkımda yazısı, şehir, ilgi alanları</td><td>Profilini göstermek. Görünen ad dışındakiler isteğe bağlıdır.</td><td>Giriş yapmış tüm kullanıcılar</td></tr>
+<tr><td>Sosyal medya kullanıcı adları</td><td>Profilinde bağlantı göstermek. İsteğe bağlıdır.</td><td>Ayarına göre herkes ya da yalnızca sen</td></tr>
+<tr><td>Anıların: başlık, metin, fotoğraf, tarih ve <strong>tam konum</strong></td><td>Anını kaydetmek, haritada göstermek ve cihazların arasında eşitlemek.</td><td>Gizli anıları diğer kullanıcılar göremez. <strong>Herkese açık</strong> anılar, konumlarıyla birlikte giriş yapmış tüm kullanıcılara görünür.</td></tr>
+<tr><td>Oylar ve şikâyetler</td><td>Faydalı anıları öne çıkarmak, uygunsuz içeriği incelemek.</td><td>Oy sayıları herkese görünür; kimin oy verdiği görünmez</td></tr>
+<tr><td>Engellediğin kullanıcılar</td><td>Anılarını sana göstermemek.</td><td>Yalnızca sen; engellenen kişiye haber verilmez</td></tr>
+<tr><td>Çökme kayıtları: hata bilgisi, cihaz modeli, Android sürümü, kurulum kimliği</td><td>Hataları bulup düzeltmek (Firebase Crashlytics).</td><td>Yalnızca geliştirici</td></tr>
+</table></div>
+
+<h2>Konum izni</h2>
+<p>Konumunu yalnızca uygulama açıkken ve izin verdiğinde kullanırız; arka planda takip etmeyiz. İzin vermezsen anının yerini haritadan ya da arayarak kendin seçebilirsin. İzni istediğin zaman telefonunun ayarlarından geri alabilirsin. Koordinatlar yer adını bulmak için cihazının konum servisine, haritayı göstermek için Google Haritalar'a iletilebilir.</p>
+
+<h2>Fotoğraflar</h2>
+<p>Yalnızca seçtiğin fotoğrafa erişiriz, galerinin tamamına erişmeyiz. Fotoğraf yüklenmeden önce küçültülür ve içindeki konum gibi gizli bilgiler (EXIF) silinir.</p>
+
+<h2>Verilerin nerede saklanır</h2>
+<p>Veriler, Google'ın Firebase hizmetlerinde (Authentication, Cloud Firestore, Crashlytics) saklanır ve şifreli bağlantıyla iletilir. Sunucular yaşadığın ülkenin dışında olabilir. Google'ın uygulamaları: <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>. Teknik olarak projenin yöneticisi sunucudaki kayıtlara erişebilir; bunu yalnızca destek, güvenlik ve şikâyet incelemesi için yaparız.</p>
+
+<h2 id="silme">Verilerini ve hesabını silme</h2>
+<ul>
+<li><strong>Tek bir anı:</strong> Anıyı uygulamadan silmen yeterlidir.</li>
+<li><strong>Tüm hesap:</strong> Profil → Profili Düzenle → <strong>Hesabımı sil</strong>. Hesabın, profilin, anıların ve fotoğrafların silinir; bu işlem geri alınamaz.</li>
+<li><strong>Uygulamaya erişemiyorsan:</strong> Kayıtlı e-posta adresinden, <a href="#iletisim">iletişim</a> bölümündeki adrese yaz, hesabını en geç 30 gün içinde silelim.</li>
+</ul>
+<p>Başkalarının anılarına verdiğin oylar ve gönderdiğin şikâyetler, adın ve e-postan olmadan, yalnızca rastgele bir hesap koduyla kalabilir. Çökme kayıtları Crashlytics tarafından 90 gün sonra silinir. Silinen verilerin yedeklerden kalkması biraz daha sürebilir.</p>
+
+<h2>Çocuklar</h2>
+<p>GeoNote 13 yaşından küçükler için değildir. 13 yaşından küçük birinin hesap açtığını öğrenirsek hesabı sileriz.</p>
+
+<h2>Haklarına ve değişikliklere dair</h2>
+<p>Verilerine erişme, onları düzeltme ve silme hakkın vardır; bunun için bize yazabilirsin. Bu politikayı değiştirirsek yeni sürümü ve tarihini burada yayınlarız.</p>
+
+<h2 id="iletisim">İletişim</h2>
+<p>Google Play'deki GeoNote sayfasında yazan geliştirici e-posta adresinden bize ulaşabilirsin.</p>
+
+<hr>
+<section id="english" lang="en">
+<h2>Privacy policy in English</h2>
+<p>GeoNote lets you write memories about places. We collect your email address (to sign in), your display name and optional profile details, the memories you write with their photo and precise location, your votes and reports, the users you block, and crash reports (error details, device model, Android version, installation ID). We do not sell your data or use it for ads.</p>
+<p>Other users cannot see private memories. Public memories, including their location, are visible to all signed-in users. Location is used only while the app is open and only with your permission. Photos are resized and their hidden metadata is removed before upload.</p>
+<p>Data is stored in Google Firebase and sent over encrypted connections. To delete your account, open Profile → Profili Düzenle → Hesabımı sil. If you cannot use the app, write to us from your registered email address and we will delete the account within 30 days. Votes and reports about other people's memories may remain under a random account code without your name or email. Crash reports are deleted after 90 days. GeoNote is not for children under 13.</p>
+<p>Contact: use the developer email address shown on the GeoNote page on Google Play.</p>
+</section>
+</main></body></html>
